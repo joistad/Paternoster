@@ -1,0 +1,6 @@
+{
+  "appId": "no.oistad.paternoster",
+  "appName": "Paternoster",
+  "webDir": "www",
+  "android": { "backgroundColor": "#121d50" }
+}
