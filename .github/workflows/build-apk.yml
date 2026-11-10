@@ -18,8 +18,12 @@ jobs:
       - run: test -f www/audio/manifest.json || echo "::warning::No audio clips in www/audio; the app will use the phone voice."
       - run: npx cap add android
       - run: npx cap sync android
-      - run: ./gradlew assembleDebug --no-daemon
+      - name: Allow slow Gradle downloads
+        run: sed -i 's/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties && grep -q networkTimeout android/gradle/wrapper/gradle-wrapper.properties || echo networkTimeout=120000 >> android/gradle/wrapper/gradle-wrapper.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build (retries once on network errors)
         working-directory: android
+        run: ./gradlew assembleDebug --no-daemon || (sleep 20 && ./gradlew assembleDebug --no-daemon)
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Paternoster.apk
       - uses: actions/upload-artifact@v4
         with: { name: Paternoster-apk, path: Paternoster.apk }
