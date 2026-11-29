@@ -11,7 +11,7 @@ EXPECT = {'la': {'la', 'it', 'sl', 'es', 'pt'}, 'fr': {'fr'}, 'es': {'es'}, 'zh'
 FORCE = {'la': 'la', 'fr': 'fr', 'es': 'es', 'zh': 'zh', 'yue': 'yue', 'ja': 'ja'}
 small = WhisperModel('small', device='cpu', compute_type='int8')
 big = None  # Whisper small has no Cantonese; large-v3 does, so it checks yue
-ONLY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 else None
+ONLY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 and sys.argv[1] else None
 
 def norm(s):
     s = unicodedata.normalize('NFKC', s).lower()
