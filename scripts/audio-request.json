@@ -1,6 +1,7 @@
 {
-  "langs": "la,yue,ja",
-  "redo": true,
+  "langs": "yue",
+  "redo": false,
   "repick": false,
-  "note": "Run 3: calmer voices for Latin, Cantonese, Japanese"
+  "check": "yue",
+  "note": "Run 4: check Cantonese with Whisper large-v3 (no new clips)"
 }

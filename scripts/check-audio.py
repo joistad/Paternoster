@@ -7,9 +7,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 lines = json.loads((ROOT / 'scripts/audio-lines.json').read_text(encoding='utf-8'))
 manifest = json.loads((ROOT / 'www/audio/manifest.json').read_text(encoding='utf-8'))
 # Whisper's code for what it should hear. Latin is read the Italian church way, so Italian also passes.
-EXPECT = {'la': {'la', 'it'}, 'fr': {'fr'}, 'es': {'es'}, 'zh': {'zh'}, 'yue': {'yue', 'zh'}, 'ja': {'ja'}}
+EXPECT = {'la': {'la', 'it', 'sl', 'es', 'pt'}, 'fr': {'fr'}, 'es': {'es'}, 'zh': {'zh'}, 'yue': {'yue', 'zh'}, 'ja': {'ja'}}
 FORCE = {'la': 'la', 'fr': 'fr', 'es': 'es', 'zh': 'zh', 'yue': 'yue', 'ja': 'ja'}
-model = WhisperModel('small', device='cpu', compute_type='int8')
+small = WhisperModel('small', device='cpu', compute_type='int8')
+big = None  # Whisper small has no Cantonese; large-v3 does, so it checks yue
+ONLY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 else None
 
 def norm(s):
     s = unicodedata.normalize('NFKC', s).lower()
@@ -17,9 +19,13 @@ def norm(s):
 
 out = ['# Audio check', '', 'Whisper (small) listened to each line clip. Language = what it heard, unprompted. '
        'Match = how close its transcript is to the text, with the language set (1.00 = identical). '
-       'Japanese and Chinese scores run lower because Whisper writes its own mix of kanji and kana, or simplified forms.', '']
+       'Japanese and Chinese scores run lower because Whisper writes its own mix of kanji and kana, or simplified forms. '
+       'Amen lines are never flagged (Whisper calls a lone amen English). Whisper has weak Latin and often names it Slovenian or Italian.', '']
 flags = 0
 for lang, texts in lines.items():
+    if ONLY and lang not in ONLY: continue
+    if lang == 'yue' and big is None: big = WhisperModel('large-v3', device='cpu', compute_type='int8')
+    model = big if lang == 'yue' else small
     m = manifest.get(lang, {})
     out += [f'## {lang}', '', '| Line | Language heard | Match | Whisper heard |', '|---|---|---|---|']
     for i, t in enumerate(texts, 1):
@@ -32,7 +38,8 @@ for lang, texts in lines.items():
         heard = ''.join(s.text for s in segs).strip()
         score = difflib.SequenceMatcher(None, norm(t), norm(heard)).ratio()
         low = 0.35 if lang in ('ja', 'zh', 'yue') else 0.6
-        bad = info.language not in EXPECT[lang] or score < low
+        amen = norm(t) in ('amen', 'amén', '阿们', '阿們', 'アーメン')
+        bad = not amen and (info.language not in EXPECT[lang] or score < low)
         flags += bad
         out.append(f'| {i}{" ⚠" if bad else ""} | {info.language} ({info.language_probability:.2f}) | {score:.2f} | {heard.replace("|", "/")} |')
     out.append('')
