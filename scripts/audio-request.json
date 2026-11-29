@@ -1,7 +1,7 @@
 {
-  "langs": "yue",
-  "redo": false,
+  "langs": "zh,ja",
+  "redo": true,
   "repick": false,
-  "check": "yue",
-  "note": "Run 4: check Cantonese with Whisper large-v3 (no new clips)"
+  "check": "zh,ja",
+  "note": "Run 5: Jin for Mandarin, Akari for Japanese (chosen by Jon)"
 }
