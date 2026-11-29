@@ -81,7 +81,7 @@ async function candidates(id, freeTier) {
     for (const extra of [{}, { use_cases: 'narrative_story' }, { use_cases: 'informative_educational' }]) {
       const qs = new URLSearchParams({ page_size: '100', ...q, ...extra });
       const r = await api(`/shared-voices?${qs}`);
-      if (!r.ok) { console.log(`  library search ${qs} failed: ${r.status} ${await text(r)}`); continue; }
+      if (!r.ok) { console.log(`  library search failed: ${r.status} ${await text(r)}`); continue; }
       for (const v of (await r.json()).voices || []) seen.set(v.voice_id, v);
     }
   }
@@ -107,15 +107,23 @@ const wanted = (opt('--langs') || 'all') === 'all' ? Object.keys(jobs) : opt('--
 const REDO = flag('--redo'), REPICK = flag('--repick'), AUDITION = flag('--audition'), KEEP = flag('--keep-voices');
 
 const sub = await api('/user/subscription');
-if (sub.status === 401) { console.error('ElevenLabs refused the key (401). Check the ELEVENLABS_API_KEY secret.'); process.exit(1); }
-const plan = sub.ok ? await sub.json() : {};
+let plan = {};
+if (sub.ok) plan = await sub.json();
+else {
+  const body = await text(sub);
+  console.log(`Could not read the plan (${sub.status}): ${body}`);
+  if (/invalid_api_key|invalid api key|unauthor/i.test(body) && !/permission/i.test(body)) {
+    console.error('ElevenLabs does not accept this key. Check the ELEVENLABS_API_KEY secret (no spaces or quotes).'); process.exit(1);
+  }
+  console.log('Carrying on: the key may just lack permission to read account details.');
+}
 const freeTier = (plan.tier || '').toLowerCase() === 'free';
 const left = plan.character_limit != null ? plan.character_limit - plan.character_count : null;
 console.log(`Plan: ${plan.tier || 'unknown'}${left != null ? `, ${left} credits left this period` : ''}`);
 const need = wanted.filter(l => jobs[l]).reduce((n, l) => n + jobs[l].reduce((a, t) => a + t.length, 0), 0);
 console.log(`This run needs about ${need} characters if every clip is remade.`);
 
-const mine = await api('/voices').then(r => r.ok ? r.json() : { voices: [] });
+const mine = await api('/voices').then(async r => { if (!r.ok) console.log(`Could not list your voices (${r.status}): ${await text(r)}`); return r.ok ? r.json() : { voices: [] }; });
 const added = [];
 async function useVoice(pin) {
   if ((mine.voices || []).some(x => x.voice_id === pin.voice_id)) return pin.voice_id;
