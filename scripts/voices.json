@@ -6,7 +6,9 @@
     "name": "Carmelo La Rosa - Deep and Balanced",
     "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · standard · informative_educational · classy",
     "preview": "",
-    "chosen": "by hand: calmer than the first pick"
+    "chosen": "by hand: calmer than the first pick",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
   },
   "fr": {
     "lang": "fr",
@@ -45,7 +47,9 @@
     "name": "Lucky Chan - Warm & Calm Customer Care",
     "about": "Lucky Chan - Warm & Calm Customer Care · male · middle_aged · hong kong cantonese · conversational · pleasant",
     "preview": "",
-    "chosen": "by hand: calmer than the first pick"
+    "chosen": "by hand: calmer than the first pick",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
   },
   "ja": {
     "lang": "ja",
@@ -54,6 +58,8 @@
     "name": "Kenzo - Calm, Soft and Measured",
     "about": "Kenzo - Calm, Soft and Measured · male · young · standard · informative_educational · professional",
     "preview": "",
-    "chosen": "by hand: calmer than the first pick"
+    "chosen": "by hand: calmer than the first pick",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
   }
 }
