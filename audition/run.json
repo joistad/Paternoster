@@ -1,126 +1,64 @@
 {
-  "date": "2026-11-29T21:02:04.306Z",
+  "date": "2026-11-29T21:25:14.106Z",
   "report": [
     {
-      "id": "la",
+      "id": "zh",
       "alternatives": [
         {
-          "name": "Valerio – Warm Italian Storyteller",
-          "id": "f8NAZK1ciwrVujah7clz",
-          "owner": "2e171b7c0d34b61fa3172f3d0a75864c8a1385d52f70a07adec75ed49e106ddf",
-          "about": "Valerio – Warm Italian Storyteller · male · middle_aged · lang it · it-IT · romanesco · narrative_story · deep",
+          "name": "Adrian - Chinese Mandarin Narration",
+          "id": "agczkAUlHLowaNnL72Cc",
+          "owner": "b2c9ca34784432b033599d179ceb4b64d8f1ce591924b6b92baae31235f48bfc",
+          "about": "Adrian - Chinese Mandarin Narration · male · young · lang zh · cmn-CN · standard · narrative_story · neutral",
           "picked": false
         },
         {
-          "name": "Fabi - Involving, Rich and Controlled",
-          "id": "Ha21jUwaMwdgQvqNslSM",
-          "owner": "724969ee55a9f763fafc25a6a2a8c9d7af902d66a9414878c86db741fd59043c",
-          "about": "Fabi - Involving, Rich and Controlled · male · middle_aged · lang it · it-IT · informative_educational · confident",
+          "name": "Sage - Soothing & Gentle",
+          "id": "APSIkVZudNbPAwyPoeVO",
+          "owner": "afc66099a72ea525a9d24fba23864a1fa9189915cd563c1dd2eebff3ec474f9d",
+          "about": "Sage - Soothing & Gentle · female · young · lang zh · cmn-CN · standard · narrative_story · calm",
           "picked": false
         },
         {
-          "name": "Carmelo La Rosa - Deep and Balanced",
-          "id": "HuK8QKF35exsCh2e7fLT",
-          "owner": "d0bc74494e98081c4e15ba13dc421de4c9112aa6b7715616e49e2abad7b7a8b6",
-          "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · lang it · it-IT · standard · informative_educational · classy",
+          "name": "LiuPing - Clear, Professional and Calm",
+          "id": "pTOe8BQRdydOEIgv0wFL",
+          "owner": "c85885c5be715f04f6838e0c05034903e97f0ab76fa70af63fcbbfb89bba6d74",
+          "about": "LiuPing - Clear, Professional and Calm · male · young · lang zh · cmn-CN · beijing mandarin · narrative_story · calm",
+          "picked": false
+        },
+        {
+          "name": "Jin - Clear, Warm and Casual",
+          "id": "vZZLclMx4wouUtKBRfZn",
+          "owner": "64753ac05e15cb80c266adacebb3ac7b5e32c673f9867dd2bd5ff28ff0660c1f",
+          "about": "Jin - Clear, Warm and Casual · male · middle_aged · lang zh · cmn-CN · standard · narrative_story · casual",
           "picked": true
-        },
-        {
-          "name": "Chiara - Soft, Silky and Inviting",
-          "id": "Dzlw1nIlAqiOOW6J7qo1",
-          "owner": "6e409d2173d2b6167e28254070153cf9c6898ab33ebd92599a97ae13b9539b83",
-          "about": "Chiara - Soft, Silky and Inviting · female · young · lang it · it-IT · standard · narrative_story · cute",
-          "picked": false
         }
       ]
     },
     {
-      "id": "la",
-      "ok": true,
-      "made": 73,
-      "kept": 0,
-      "voice": {
-        "lang": "la",
-        "voice_id": "HuK8QKF35exsCh2e7fLT",
-        "public_owner_id": "d0bc74494e98081c4e15ba13dc421de4c9112aa6b7715616e49e2abad7b7a8b6",
-        "name": "Carmelo La Rosa - Deep and Balanced",
-        "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · standard · informative_educational · classy",
-        "preview": "",
-        "chosen": "by hand: calmer than the first pick",
-        "model": "eleven_v4",
-        "made": "2026-11-29"
-      },
-      "lineClips": [
-        "la/136b85f590af.mp3",
-        "la/e988dffb5ec9.mp3",
-        "la/fb414cb3847a.mp3",
-        "la/53d213fdc81d.mp3",
-        "la/dd32f0c4fac0.mp3",
-        "la/cc1b38223e2a.mp3",
-        "la/fa8fef291169.mp3",
-        "la/0d340f0f4ad3.mp3",
-        "la/251ae9e67f57.mp3"
-      ]
-    },
-    {
-      "id": "yue",
-      "alternatives": [
-        {
-          "name": "Lucky Chan - Warm & Calm Customer Care",
-          "id": "R5E9sH7cGUEbuu7YE7K7",
-          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-          "about": "Lucky Chan - Warm & Calm Customer Care · male · middle_aged · lang zh · hong kong cantonese · conversational · pleasant",
-          "picked": true
-        },
-        {
-          "name": "Lucky Chan - Charming Late Night Voice",
-          "id": "Ys8vLfYx46rM7GaqQVf5",
-          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-          "about": "Lucky Chan - Charming Late Night Voice · male · middle_aged · lang zh · hong kong cantonese · narrative_story · calm",
-          "picked": false
-        },
-        {
-          "name": "Alan - Seamless Chinglish & Tech-Modern",
-          "id": "kWb73BrEnNOO40EVbd2k",
-          "owner": "633300a158061729c3aafc1acca376cda996dcac4d70d18857805cd3304905aa",
-          "about": "Alan - Seamless Chinglish & Tech-Modern · male · young · lang zh · hong kong cantonese · narrative_story · casual",
-          "picked": false
-        },
-        {
-          "name": "Conrad - Friendly & Chill",
-          "id": "m3H5X5MHcHEGcMyb4GG1",
-          "owner": "0390af45f25f4fe274f216d47e65030aed265baa79c5251e0c2095f81fb53720",
-          "about": "Conrad - Friendly & Chill · male · middle_aged · lang yue · standard · social_media · casual",
-          "picked": false
-        }
-      ]
-    },
-    {
-      "id": "yue",
+      "id": "zh",
       "ok": true,
       "made": 51,
       "kept": 0,
       "voice": {
-        "lang": "yue",
-        "voice_id": "R5E9sH7cGUEbuu7YE7K7",
-        "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-        "name": "Lucky Chan - Warm & Calm Customer Care",
-        "about": "Lucky Chan - Warm & Calm Customer Care · male · middle_aged · hong kong cantonese · conversational · pleasant",
-        "preview": "",
-        "chosen": "by hand: calmer than the first pick",
+        "lang": "zh",
+        "voice_id": "vZZLclMx4wouUtKBRfZn",
+        "public_owner_id": "64753ac05e15cb80c266adacebb3ac7b5e32c673f9867dd2bd5ff28ff0660c1f",
+        "name": "Jin - Clear, Warm and Casual",
+        "about": "Jin - Clear, Warm and Casual · male · middle_aged · standard · narrative_story · casual",
+        "chosen": "by Jon",
         "model": "eleven_v4",
         "made": "2026-11-29"
       },
       "lineClips": [
-        "yue/bd21758c650b.mp3",
-        "yue/66b80bd051bf.mp3",
-        "yue/0252610281db.mp3",
-        "yue/d934bc59e2e5.mp3",
-        "yue/e0b3143cf357.mp3",
-        "yue/f2cd5c20343b.mp3",
-        "yue/54068ec2ea31.mp3",
-        "yue/7d2599523f9f.mp3",
-        "yue/0d1f0e863c7e.mp3"
+        "zh/c9810d9f0c19.mp3",
+        "zh/58d42d658b35.mp3",
+        "zh/c346303d23d7.mp3",
+        "zh/88a083934d79.mp3",
+        "zh/c3a6ae683922.mp3",
+        "zh/72406802557f.mp3",
+        "zh/1bac89ec57e9.mp3",
+        "zh/3f1e8c6eb93a.mp3",
+        "zh/22256cb05914.mp3"
       ]
     },
     {
@@ -131,14 +69,14 @@
           "id": "b34JylakFZPlGS0BnwyY",
           "owner": "2a41153802147ddda0517eb9e051e6715dc68bb085c9b8c714bf4f798a0634e2",
           "about": "Kenzo - Calm, Soft and Measured · male · young · lang ja · ja-JP · standard · informative_educational · professional",
-          "picked": true
+          "picked": false
         },
         {
           "name": "Akari - Bright & Natural Japanese Female",
           "id": "EkK6wL8GaH8IgBZTTDGJ",
           "owner": "f53e7dbe1de738723075a072f90ba6a3c1f32b1b62d27c49174a4ba83e1c7704",
           "about": "Akari - Bright & Natural Japanese Female · female · young · lang ja · ja-JP · kanto · informative_educational · casual",
-          "picked": false
+          "picked": true
         },
         {
           "name": "Atsushi",
@@ -163,12 +101,11 @@
       "kept": 0,
       "voice": {
         "lang": "ja",
-        "voice_id": "b34JylakFZPlGS0BnwyY",
-        "public_owner_id": "2a41153802147ddda0517eb9e051e6715dc68bb085c9b8c714bf4f798a0634e2",
-        "name": "Kenzo - Calm, Soft and Measured",
-        "about": "Kenzo - Calm, Soft and Measured · male · young · standard · informative_educational · professional",
-        "preview": "",
-        "chosen": "by hand: calmer than the first pick",
+        "voice_id": "EkK6wL8GaH8IgBZTTDGJ",
+        "public_owner_id": "f53e7dbe1de738723075a072f90ba6a3c1f32b1b62d27c49174a4ba83e1c7704",
+        "name": "Akari - Bright & Natural Japanese Female",
+        "about": "Akari - Bright & Natural Japanese Female · female · young · kanto · informative_educational · casual",
+        "chosen": "by Jon",
         "model": "eleven_v4",
         "made": "2026-11-29"
       },

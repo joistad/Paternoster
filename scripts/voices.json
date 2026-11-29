@@ -36,7 +36,9 @@
     "public_owner_id": "64753ac05e15cb80c266adacebb3ac7b5e32c673f9867dd2bd5ff28ff0660c1f",
     "name": "Jin - Clear, Warm and Casual",
     "about": "Jin - Clear, Warm and Casual · male · middle_aged · standard · narrative_story · casual",
-    "chosen": "by Jon"
+    "chosen": "by Jon",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
   },
   "yue": {
     "lang": "yue",
@@ -55,6 +57,8 @@
     "public_owner_id": "f53e7dbe1de738723075a072f90ba6a3c1f32b1b62d27c49174a4ba83e1c7704",
     "name": "Akari - Bright & Natural Japanese Female",
     "about": "Akari - Bright & Natural Japanese Female · female · young · kanto · informative_educational · casual",
-    "chosen": "by Jon"
+    "chosen": "by Jon",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
   }
 }
