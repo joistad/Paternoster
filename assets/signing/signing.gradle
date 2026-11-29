@@ -1,0 +1,13 @@
+
+// Appended to android/app/build.gradle by the build: every build is signed with the same key,
+// so a new APK installs as an update over the previous one.
+android {
+    signingConfigs {
+        debug {
+            storeFile file("../../assets/signing/paternoster-debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+}
