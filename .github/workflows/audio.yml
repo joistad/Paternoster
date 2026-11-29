@@ -66,7 +66,7 @@ jobs:
           git add -A www/audio scripts/voices.json audition
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Audio: $LANGS (${{ github.run_number }})"
-          git push
+          git pull --rebase origin main && git push
           gh workflow run build-apk.yml --ref main
       - name: Report clip failures
         if: steps.key.outputs.ok == 'true' && steps.make.outputs.code == '2'
