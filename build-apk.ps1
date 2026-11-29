@@ -36,6 +36,7 @@ if (-not $SkipAudio) {
 
 if (-not (Test-Path android)) { npx cap add android; if ($LASTEXITCODE) { throw "cap add android failed." } }
 npx capacitor-assets generate --android --iconBackgroundColor '#121d50' --iconBackgroundColorDark '#121d50' --splashBackgroundColor '#121d50' --splashBackgroundColorDark '#121d50'
+Copy-Item -Recurse -Force assets\android-res\* android\app\src\main\res\
 npx cap sync android
 if ($LASTEXITCODE) { throw "cap sync failed." }
 Set-Content -Path android\local.properties -Value ("sdk.dir=" + ($sdk -replace '\\', '\\\\')) -Encoding ascii

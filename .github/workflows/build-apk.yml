@@ -19,6 +19,8 @@ jobs:
       - run: npx cap add android
       - name: App icon and splash screen from assets/
         run: npx capacitor-assets generate --android --iconBackgroundColor '#121d50' --iconBackgroundColorDark '#121d50' --splashBackgroundColor '#121d50' --splashBackgroundColorDark '#121d50'
+      - name: Exact-size launcher icons (no extra margin)
+        run: cp -r assets/android-res/. android/app/src/main/res/
       - run: npx cap sync android
       - name: Allow slow Gradle downloads
         run: sed -i 's/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties && grep -q networkTimeout android/gradle/wrapper/gradle-wrapper.properties || echo networkTimeout=120000 >> android/gradle/wrapper/gradle-wrapper.properties
