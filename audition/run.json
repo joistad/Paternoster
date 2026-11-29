@@ -1,0 +1,365 @@
+{
+  "date": "2026-11-29T20:58:31.638Z",
+  "report": [
+    {
+      "id": "la",
+      "alternatives": [
+        {
+          "name": "Brian - Low, Raspy and Deep",
+          "id": "lwGnQIn0Z9pl1SoUiXZ3",
+          "owner": "edcb715f65abe4d3bb2613a3a2a8d6c5b9311bf67749a0a0f071f54f62b0d838",
+          "about": "Brian - Low, Raspy and Deep · male · middle_aged · standard · narrative_story · calm",
+          "picked": true
+        },
+        {
+          "name": "Valerio – Warm Italian Storyteller",
+          "id": "f8NAZK1ciwrVujah7clz",
+          "owner": "2e171b7c0d34b61fa3172f3d0a75864c8a1385d52f70a07adec75ed49e106ddf",
+          "about": "Valerio – Warm Italian Storyteller · male · middle_aged · romanesco · narrative_story · deep",
+          "picked": false
+        },
+        {
+          "name": "Fabi - Involving, Rich and Controlled",
+          "id": "Ha21jUwaMwdgQvqNslSM",
+          "owner": "724969ee55a9f763fafc25a6a2a8c9d7af902d66a9414878c86db741fd59043c",
+          "about": "Fabi - Involving, Rich and Controlled · male · middle_aged · it-IT · informative_educational · confident",
+          "picked": false
+        },
+        {
+          "name": "Carmelo La Rosa - Deep and Balanced",
+          "id": "HuK8QKF35exsCh2e7fLT",
+          "owner": "d0bc74494e98081c4e15ba13dc421de4c9112aa6b7715616e49e2abad7b7a8b6",
+          "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · standard · informative_educational · classy",
+          "picked": false
+        }
+      ]
+    },
+    {
+      "id": "la",
+      "ok": true,
+      "made": 73,
+      "kept": 0,
+      "voice": {
+        "lang": "la",
+        "voice_id": "lwGnQIn0Z9pl1SoUiXZ3",
+        "public_owner_id": "edcb715f65abe4d3bb2613a3a2a8d6c5b9311bf67749a0a0f071f54f62b0d838",
+        "name": "Brian - Low, Raspy and Deep",
+        "about": "Brian - Low, Raspy and Deep · male · middle_aged · standard · narrative_story · calm",
+        "preview": "https://api.us.elevenlabs.io/v1/voices/lwGnQIn0Z9pl1SoUiXZ3/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkZTExOTdiMmI3YTA0MGRlYmY1MjFmNDdiMzc3YWZmMyIsImZpbGVuYW1lIjoiY2lYeVlXQjV1QU1SWE9RSkNybUMubXAzIiwidGltZXN0YW1wIjoxNzk1OTgyNDAwMDAwMDAwfQ%3D%3D",
+        "model": "eleven_v4",
+        "made": "2026-11-29"
+      },
+      "lineClips": [
+        "la/136b85f590af.mp3",
+        "la/e988dffb5ec9.mp3",
+        "la/fb414cb3847a.mp3",
+        "la/53d213fdc81d.mp3",
+        "la/dd32f0c4fac0.mp3",
+        "la/cc1b38223e2a.mp3",
+        "la/fa8fef291169.mp3",
+        "la/0d340f0f4ad3.mp3",
+        "la/251ae9e67f57.mp3"
+      ]
+    },
+    {
+      "id": "fr",
+      "alternatives": [
+        {
+          "name": "Antoine - Audiobook Narrator",
+          "id": "1a3lMdKLUcfcMtvN772u",
+          "owner": "e9490176fbe550f8ed7f26f306e271eeb762a8a73524f3b57038d10a05729ea8",
+          "about": "Antoine - Audiobook Narrator · male · young · parisian · informative_educational · pleasant",
+          "picked": true
+        },
+        {
+          "name": "Anaïs - Instructor",
+          "id": "5OnMHwgTFgvPVwE8jP6B",
+          "owner": "5d02c9b1a357b6f5399cf433f6638c4cc54b23cf542ea877ad45eba502326124",
+          "about": "Anaïs - Instructor · female · middle_aged · standard · informative_educational · professional",
+          "picked": false
+        },
+        {
+          "name": "Manuel Formateur - Instructor",
+          "id": "enPZfpGclBAMBXlHv766",
+          "owner": "c12ed3772b476f7a024d61a7aecf8784564174fcfd883f806e4ae2f38418cec1",
+          "about": "Manuel Formateur - Instructor · male · young · standard · informative_educational · professional",
+          "picked": false
+        },
+        {
+          "name": "Léa  - Calm and pedagogical approach.",
+          "id": "ICk609TItINMseDpChFt",
+          "owner": "694898da5aedb8ce54644f2aa766a0688d0db5a77ec52ae4c1a1e8c61e257fc1",
+          "about": "Léa  - Calm and pedagogical approach. · female · middle_aged · parisian · informative_educational · confident",
+          "picked": false
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "ok": true,
+      "made": 90,
+      "kept": 0,
+      "voice": {
+        "lang": "fr",
+        "voice_id": "1a3lMdKLUcfcMtvN772u",
+        "public_owner_id": "e9490176fbe550f8ed7f26f306e271eeb762a8a73524f3b57038d10a05729ea8",
+        "name": "Antoine - Audiobook Narrator",
+        "about": "Antoine - Audiobook Narrator · male · young · parisian · informative_educational · pleasant",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/custom/voices/1a3lMdKLUcfcMtvN772u/ngzdF4K7lDx4PWduJdDl.mp3",
+        "model": "eleven_v4",
+        "made": "2026-11-29"
+      },
+      "lineClips": [
+        "fr/8e29554eaab3.mp3",
+        "fr/5faf00ecf6d4.mp3",
+        "fr/afa155c20490.mp3",
+        "fr/c4b177bb3ccb.mp3",
+        "fr/14cd4f287b6a.mp3",
+        "fr/009c592fb55e.mp3",
+        "fr/f1e7d700cf23.mp3",
+        "fr/278389b3efef.mp3",
+        "fr/251ae9e67f57.mp3"
+      ]
+    },
+    {
+      "id": "es",
+      "alternatives": [
+        {
+          "name": "Javier Rojas - Learning & Storytelling",
+          "id": "eHAEFkimnYz57pupUMcq",
+          "owner": "92c7bf9e4487f0337a39cd8498cd71533b3350c9e53537bc1c570d0b9e7e3826",
+          "about": "Javier Rojas - Learning & Storytelling · male · middle_aged · peninsular · informative_educational · classy",
+          "picked": true
+        },
+        {
+          "name": "Jaiska",
+          "id": "pifaXRp8fIEjPoyqWBWQ",
+          "owner": "e63f4e6de67ec30f737a938f09761811f86b272fd208f4061332f46ef5a7cf2d",
+          "about": "Jaiska · female · middle_aged · peninsular · informative_educational · neutral",
+          "picked": false
+        },
+        {
+          "name": "Nico - History & Documentary",
+          "id": "FXn3GKRRt9FCEyTbrkaL",
+          "owner": "92c7bf9e4487f0337a39cd8498cd71533b3350c9e53537bc1c570d0b9e7e3826",
+          "about": "Nico - History & Documentary · male · middle_aged · peninsular · informative_educational · classy",
+          "picked": false
+        },
+        {
+          "name": "Lucas - Bright, Dynamic, Clear",
+          "id": "iQyHWD0266EByXgHUl7n",
+          "owner": "4aaa429f64e780e4b21c16806bf05176f0384e096c84dd2a21a46f12854c0e9a",
+          "about": "Lucas - Bright, Dynamic, Clear · male · middle_aged · peninsular · informative_educational · pleasant",
+          "picked": false
+        }
+      ]
+    },
+    {
+      "id": "es",
+      "ok": true,
+      "made": 75,
+      "kept": 0,
+      "voice": {
+        "lang": "es",
+        "voice_id": "eHAEFkimnYz57pupUMcq",
+        "public_owner_id": "92c7bf9e4487f0337a39cd8498cd71533b3350c9e53537bc1c570d0b9e7e3826",
+        "name": "Javier Rojas - Learning & Storytelling",
+        "about": "Javier Rojas - Learning & Storytelling · male · middle_aged · peninsular · informative_educational · classy",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4759e774e7e14f5fb4aa2c6ea5d7297e/voices/eHAEFkimnYz57pupUMcq/70xN6JnMtjwng3BUhBb3.mp3",
+        "model": "eleven_v4",
+        "made": "2026-11-29"
+      },
+      "lineClips": [
+        "es/f122eb3ed335.mp3",
+        "es/eec239453fc9.mp3",
+        "es/926c7cf255d2.mp3",
+        "es/be834e461257.mp3",
+        "es/f318c34c2b4f.mp3",
+        "es/2a6ce1f5dac8.mp3",
+        "es/77721aea094c.mp3",
+        "es/2d405f300703.mp3",
+        "es/327836b68d15.mp3"
+      ]
+    },
+    {
+      "id": "zh",
+      "alternatives": [
+        {
+          "name": "Adrian - Chinese Mandarin Narration",
+          "id": "agczkAUlHLowaNnL72Cc",
+          "owner": "b2c9ca34784432b033599d179ceb4b64d8f1ce591924b6b92baae31235f48bfc",
+          "about": "Adrian - Chinese Mandarin Narration · male · young · standard · narrative_story · neutral",
+          "picked": true
+        },
+        {
+          "name": "Sage - Soothing & Gentle",
+          "id": "APSIkVZudNbPAwyPoeVO",
+          "owner": "afc66099a72ea525a9d24fba23864a1fa9189915cd563c1dd2eebff3ec474f9d",
+          "about": "Sage - Soothing & Gentle · female · young · standard · narrative_story · calm",
+          "picked": false
+        },
+        {
+          "name": "LiuPing - Clear, Professional and Calm",
+          "id": "pTOe8BQRdydOEIgv0wFL",
+          "owner": "c85885c5be715f04f6838e0c05034903e97f0ab76fa70af63fcbbfb89bba6d74",
+          "about": "LiuPing - Clear, Professional and Calm · male · young · beijing mandarin · narrative_story · calm",
+          "picked": false
+        },
+        {
+          "name": "Jin - Clear, Warm and Casual",
+          "id": "vZZLclMx4wouUtKBRfZn",
+          "owner": "64753ac05e15cb80c266adacebb3ac7b5e32c673f9867dd2bd5ff28ff0660c1f",
+          "about": "Jin - Clear, Warm and Casual · male · middle_aged · standard · narrative_story · casual",
+          "picked": false
+        }
+      ]
+    },
+    {
+      "id": "zh",
+      "ok": true,
+      "made": 51,
+      "kept": 0,
+      "voice": {
+        "lang": "zh",
+        "voice_id": "agczkAUlHLowaNnL72Cc",
+        "public_owner_id": "b2c9ca34784432b033599d179ceb4b64d8f1ce591924b6b92baae31235f48bfc",
+        "name": "Adrian - Chinese Mandarin Narration",
+        "about": "Adrian - Chinese Mandarin Narration · male · young · standard · narrative_story · neutral",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4e1145b6394747f1a2d2be588f152220/voices/agczkAUlHLowaNnL72Cc/fn0Cwgdgf7oZYQwJDbSB.mp3",
+        "model": "eleven_v4",
+        "made": "2026-11-29"
+      },
+      "lineClips": [
+        "zh/c9810d9f0c19.mp3",
+        "zh/58d42d658b35.mp3",
+        "zh/c346303d23d7.mp3",
+        "zh/88a083934d79.mp3",
+        "zh/c3a6ae683922.mp3",
+        "zh/72406802557f.mp3",
+        "zh/1bac89ec57e9.mp3",
+        "zh/3f1e8c6eb93a.mp3",
+        "zh/22256cb05914.mp3"
+      ]
+    },
+    {
+      "id": "yue",
+      "alternatives": [
+        {
+          "name": "Lucky Chan - Suspenseful, Cinematic, Dramatic",
+          "id": "cHDwXsKG0qHMNLIjOusN",
+          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+          "about": "Lucky Chan - Suspenseful, Cinematic, Dramatic · male · middle_aged · hong kong cantonese · narrative_story · modulated",
+          "picked": true
+        },
+        {
+          "name": "Lucky Chan - Warm & Calm Customer Care",
+          "id": "R5E9sH7cGUEbuu7YE7K7",
+          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+          "about": "Lucky Chan - Warm & Calm Customer Care · male · middle_aged · hong kong cantonese · conversational · pleasant",
+          "picked": false
+        },
+        {
+          "name": "Lucky Chan - Charming Late Night Voice",
+          "id": "Ys8vLfYx46rM7GaqQVf5",
+          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+          "about": "Lucky Chan - Charming Late Night Voice · male · middle_aged · hong kong cantonese · narrative_story · calm",
+          "picked": false
+        },
+        {
+          "name": "Alan - Seamless Chinglish & Tech-Modern",
+          "id": "kWb73BrEnNOO40EVbd2k",
+          "owner": "633300a158061729c3aafc1acca376cda996dcac4d70d18857805cd3304905aa",
+          "about": "Alan - Seamless Chinglish & Tech-Modern · male · young · hong kong cantonese · narrative_story · casual",
+          "picked": false
+        }
+      ]
+    },
+    {
+      "id": "yue",
+      "ok": true,
+      "made": 51,
+      "kept": 0,
+      "voice": {
+        "lang": "yue",
+        "voice_id": "cHDwXsKG0qHMNLIjOusN",
+        "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+        "name": "Lucky Chan - Suspenseful, Cinematic, Dramatic",
+        "about": "Lucky Chan - Suspenseful, Cinematic, Dramatic · male · middle_aged · hong kong cantonese · narrative_story · modulated",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/cHDwXsKG0qHMNLIjOusN/x1VUKN5l2VCfGfqy5VfO.mp3",
+        "model": "eleven_v4",
+        "made": "2026-11-29"
+      },
+      "lineClips": [
+        "yue/bd21758c650b.mp3",
+        "yue/66b80bd051bf.mp3",
+        "yue/0252610281db.mp3",
+        "yue/d934bc59e2e5.mp3",
+        "yue/e0b3143cf357.mp3",
+        "yue/f2cd5c20343b.mp3",
+        "yue/54068ec2ea31.mp3",
+        "yue/7d2599523f9f.mp3",
+        "yue/0d1f0e863c7e.mp3"
+      ]
+    },
+    {
+      "id": "ja",
+      "alternatives": [
+        {
+          "name": "Kozy - Inviting, Measured and Guttural",
+          "id": "GxxMAMfQkDlnqjpzjLHH",
+          "owner": "e01199aa572b5c4a9ad8fa9bddd389535ce2bd9e8baeb8aff76bc01b54bfc76e",
+          "about": "Kozy - Inviting, Measured and Guttural · male · middle_aged · standard · informative_educational · calm",
+          "picked": true
+        },
+        {
+          "name": "Kenzo - Calm, Soft and Measured",
+          "id": "b34JylakFZPlGS0BnwyY",
+          "owner": "2a41153802147ddda0517eb9e051e6715dc68bb085c9b8c714bf4f798a0634e2",
+          "about": "Kenzo - Calm, Soft and Measured · male · young · standard · informative_educational · professional",
+          "picked": false
+        },
+        {
+          "name": "Akari - Bright & Natural Japanese Female",
+          "id": "EkK6wL8GaH8IgBZTTDGJ",
+          "owner": "f53e7dbe1de738723075a072f90ba6a3c1f32b1b62d27c49174a4ba83e1c7704",
+          "about": "Akari - Bright & Natural Japanese Female · female · young · kanto · informative_educational · casual",
+          "picked": false
+        },
+        {
+          "name": "Atsushi",
+          "id": "BKVx5QcVxiJhnvmFRB3p",
+          "owner": "1c54aecad713e690bf35d4c9e17a49d03e964855118e5f28bc7d6733f4bcab64",
+          "about": "Atsushi · male · middle_aged · standard · informative_educational · calm",
+          "picked": false
+        }
+      ]
+    },
+    {
+      "id": "ja",
+      "ok": true,
+      "made": 80,
+      "kept": 0,
+      "voice": {
+        "lang": "ja",
+        "voice_id": "GxxMAMfQkDlnqjpzjLHH",
+        "public_owner_id": "e01199aa572b5c4a9ad8fa9bddd389535ce2bd9e8baeb8aff76bc01b54bfc76e",
+        "name": "Kozy - Inviting, Measured and Guttural",
+        "about": "Kozy - Inviting, Measured and Guttural · male · middle_aged · standard · informative_educational · calm",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9157dacef36b4b208fb7b6a0f7d8f835/voices/GxxMAMfQkDlnqjpzjLHH/IMg23SvRC1b5gG2PYOkJ.mp3",
+        "model": "eleven_v4",
+        "made": "2026-11-29"
+      },
+      "lineClips": [
+        "ja/ef1cd3e4f949.mp3",
+        "ja/629dae388141.mp3",
+        "ja/d315c1170f01.mp3",
+        "ja/0b730127c07d.mp3",
+        "ja/3f610a072f09.mp3",
+        "ja/69e32767ed6a.mp3",
+        "ja/0a727d8def7c.mp3",
+        "ja/403c3c803d4b.mp3",
+        "ja/9990164177cf.mp3"
+      ]
+    }
+  ]
+}

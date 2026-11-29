@@ -1,0 +1,62 @@
+{
+  "la": {
+    "lang": "la",
+    "voice_id": "lwGnQIn0Z9pl1SoUiXZ3",
+    "public_owner_id": "edcb715f65abe4d3bb2613a3a2a8d6c5b9311bf67749a0a0f071f54f62b0d838",
+    "name": "Brian - Low, Raspy and Deep",
+    "about": "Brian - Low, Raspy and Deep · male · middle_aged · standard · narrative_story · calm",
+    "preview": "https://api.us.elevenlabs.io/v1/voices/lwGnQIn0Z9pl1SoUiXZ3/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkZTExOTdiMmI3YTA0MGRlYmY1MjFmNDdiMzc3YWZmMyIsImZpbGVuYW1lIjoiY2lYeVlXQjV1QU1SWE9RSkNybUMubXAzIiwidGltZXN0YW1wIjoxNzk1OTgyNDAwMDAwMDAwfQ%3D%3D",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
+  },
+  "fr": {
+    "lang": "fr",
+    "voice_id": "1a3lMdKLUcfcMtvN772u",
+    "public_owner_id": "e9490176fbe550f8ed7f26f306e271eeb762a8a73524f3b57038d10a05729ea8",
+    "name": "Antoine - Audiobook Narrator",
+    "about": "Antoine - Audiobook Narrator · male · young · parisian · informative_educational · pleasant",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/custom/voices/1a3lMdKLUcfcMtvN772u/ngzdF4K7lDx4PWduJdDl.mp3",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
+  },
+  "es": {
+    "lang": "es",
+    "voice_id": "eHAEFkimnYz57pupUMcq",
+    "public_owner_id": "92c7bf9e4487f0337a39cd8498cd71533b3350c9e53537bc1c570d0b9e7e3826",
+    "name": "Javier Rojas - Learning & Storytelling",
+    "about": "Javier Rojas - Learning & Storytelling · male · middle_aged · peninsular · informative_educational · classy",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4759e774e7e14f5fb4aa2c6ea5d7297e/voices/eHAEFkimnYz57pupUMcq/70xN6JnMtjwng3BUhBb3.mp3",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
+  },
+  "zh": {
+    "lang": "zh",
+    "voice_id": "agczkAUlHLowaNnL72Cc",
+    "public_owner_id": "b2c9ca34784432b033599d179ceb4b64d8f1ce591924b6b92baae31235f48bfc",
+    "name": "Adrian - Chinese Mandarin Narration",
+    "about": "Adrian - Chinese Mandarin Narration · male · young · standard · narrative_story · neutral",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/4e1145b6394747f1a2d2be588f152220/voices/agczkAUlHLowaNnL72Cc/fn0Cwgdgf7oZYQwJDbSB.mp3",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
+  },
+  "yue": {
+    "lang": "yue",
+    "voice_id": "cHDwXsKG0qHMNLIjOusN",
+    "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+    "name": "Lucky Chan - Suspenseful, Cinematic, Dramatic",
+    "about": "Lucky Chan - Suspenseful, Cinematic, Dramatic · male · middle_aged · hong kong cantonese · narrative_story · modulated",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/cHDwXsKG0qHMNLIjOusN/x1VUKN5l2VCfGfqy5VfO.mp3",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
+  },
+  "ja": {
+    "lang": "ja",
+    "voice_id": "GxxMAMfQkDlnqjpzjLHH",
+    "public_owner_id": "e01199aa572b5c4a9ad8fa9bddd389535ce2bd9e8baeb8aff76bc01b54bfc76e",
+    "name": "Kozy - Inviting, Measured and Guttural",
+    "about": "Kozy - Inviting, Measured and Guttural · male · middle_aged · standard · informative_educational · calm",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/9157dacef36b4b208fb7b6a0f7d8f835/voices/GxxMAMfQkDlnqjpzjLHH/IMg23SvRC1b5gG2PYOkJ.mp3",
+    "model": "eleven_v4",
+    "made": "2026-11-29"
+  }
+}
