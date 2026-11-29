@@ -2,7 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File .\build-apk.ps1
 # Needs Node.js 20+ and Android Studio (for its JDK and Android SDK).
 # Optional: -SkipAudio to rebuild without calling ElevenLabs/Azure.
-param([switch]$SkipAudio, [string]$Voice = "")
+param([switch]$SkipAudio)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -29,12 +29,7 @@ if (-not $SkipAudio) {
     $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
     if ($plain) { $env:ELEVENLABS_API_KEY = $plain }
   }
-  if (-not $env:AZURE_SPEECH_KEY) {
-    $az = Read-Host "Azure Speech key for Cantonese (Enter to skip; the phone voice is used instead)" -AsSecureString
-    $azp = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($az))
-    if ($azp) { $env:AZURE_SPEECH_KEY = $azp; $env:AZURE_SPEECH_REGION = Read-Host "Azure region (e.g. westeurope)" }
-  }
-  if ($Voice) { node scripts/make-audio.mjs $Voice } else { node scripts/make-audio.mjs }
+  node scripts/make-audio.mjs
   if ($LASTEXITCODE -eq 1) { throw "Audio generation stopped. See the message above." }
   if ($LASTEXITCODE -eq 2) { Write-Warning "Some clips failed. Run the script again to retry them; the app falls back to the phone voice for those." }
 }

@@ -1,125 +1,210 @@
-// Makes one audio clip per word and per line, into www/audio, plus www/audio/manifest.json.
-// Run from the project folder (build-apk.ps1 does this for you):
-//   node scripts/make-audio.mjs [elevenLabsVoiceId]
-// Keys come from environment variables, never from this file:
-//   ELEVENLABS_API_KEY   French, Spanish, Mandarin, Japanese, Thai
-//   AZURE_SPEECH_KEY + AZURE_SPEECH_REGION (e.g. westeurope)   Cantonese (optional)
-// Re-running skips clips that already exist, so it is safe to resume.
+// Paternoster audio: picks a native ElevenLabs voice for each language and makes one clip
+// per word and per line into www/audio/<lang>/, plus www/audio/manifest.json.
 //
-// Native voices per language (picked from the ElevenLabs voice library):
-//   node scripts/make-audio.mjs --redo ja,es        remake Japanese and Spanish with native voices
-//   node scripts/make-audio.mjs --redo es --voice es=<voiceId>   use a voice you chose yourself
-//   node scripts/make-audio.mjs --list ja           show candidate voices and stop
-import { writeFile, mkdir, access, readFile } from 'node:fs/promises';
+//   node scripts/make-audio.mjs                    all languages, only clips that are missing
+//   node scripts/make-audio.mjs --redo             remake every clip
+//   node scripts/make-audio.mjs --langs la,ja --redo
+//   node scripts/make-audio.mjs --audition         also save each language's top voice previews to audition/
+//   node scripts/make-audio.mjs --repick --langs es   choose a new voice even if one is pinned
+//
+// The key comes from ELEVENLABS_API_KEY (a GitHub secret in the "Make audio" workflow), never from a file.
+// Chosen voices are pinned in scripts/voices.json so later runs use the same ones. To use a voice you
+// picked yourself, put its id (and public_owner_id for a library voice) there.
+//
+// Library voices are added to your ElevenLabs account for the run and removed again afterwards
+// (they are named "PN …"), so the run never uses up your voice slots. --keep-voices keeps them.
+import { readFile, writeFile, mkdir, rm, rename, access } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
-const OUT = 'www/audio';
-const EL = process.env.ELEVENLABS_API_KEY;
-const AZ = process.env.AZURE_SPEECH_KEY, AZR = process.env.AZURE_SPEECH_REGION;
 const API = 'https://api.elevenlabs.io/v1';
-// ElevenLabs model per language. Thai is only in v3.
-const MODEL = { fr: ['eleven_turbo_v2_5', 'fr'], es: ['eleven_multilingual_v2', 'es'], zh: ['eleven_turbo_v2_5', 'zh'],
-                ja: ['eleven_multilingual_v2', 'ja'], th: ['eleven_v3', 'th'] };
-const AZ_VOICE = 'zh-HK-HiuMaanNeural';
-const jobs = {"fr":["Notre Père, qui es aux cieux,","Notre","notre","Père","père","qui","es","être","aux","cieux","ciel","que ton nom soit sanctifié,","que","ton","nom","soit","sanctifié","sanctifier","que ton règne vienne,","règne","vienne","venir","que ta volonté soit faite sur la terre comme au ciel.","ta","volonté","faite","faire","sur","la","le","terre","comme","au","Donne-nous aujourd’hui notre pain de ce jour.","Donne","donner","nous","aujourd’hui","pain","de","ce","jour","Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés.","Pardonne","pardonner","nos","offenses","offense","pardonnons","aussi","à","ceux","celui","ont","avoir","offensés","offenser","Et ne nous laisse pas entrer en tentation, mais délivre-nous du Mal.","Et","et","ne","laisse","laisser","pas","entrer","en","tentation","mais","délivre","délivrer","du","Mal","mal","Car c’est à toi qu’appartiennent le règne, la puissance et la gloire, pour les siècles des siècles.","Car","car","est","toi","appartiennent","appartenir","puissance","gloire","pour","les","siècles","siècle","des","Amen.","Amen","amen"],"es":["Padre nuestro, que estás en el cielo,","Padre","padre","nuestro","que","estás","estar","en","el","cielo","santificado sea tu Nombre;","santificado","santificar","sea","ser","tu","Nombre","nombre","venga a nosotros tu reino;","venga","venir","a","nosotros","reino","hágase tu voluntad en la tierra como en el cielo.","hágase","hacer","voluntad","la","tierra","como","Danos hoy nuestro pan de cada día;","Danos","dar","hoy","pan","de","cada","día","perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden;","perdona","perdonar","nuestras","ofensas","ofensa","también","perdonamos","los","nos","ofenden","ofender","no nos dejes caer en la tentación, y líbranos del mal.","no","dejes","dejar","caer","tentación","y","líbranos","librar","del","mal","Tuyo es el reino, tuyo el poder y la gloria, por siempre, Señor.","Tuyo","tuyo","es","poder","gloria","por","siempre","Señor","señor","Amén.","Amén","amén"],"zh":["我们在天上的父，","我们","在","天上","的","父","愿人都尊你的名为圣。","愿","人","都","尊","你","名","为","圣","愿你的国降临；","国","降临","愿你的旨意行在地上，如同行在天上。","旨意","行","地上","如同","我们日用的饮食，今日赐给我们。","日用","饮食","今日","赐给","免我们的债，如同我们免了人的债。","免","债","了","不叫我们遇见试探；救我们脱离凶恶。","不","叫","遇见","试探","救","脱离","凶恶","因为国度、权柄、荣耀，全是你的，直到永远。","因为","国度","权柄","荣耀","全","是","直到","永远","阿们！","阿们"],"yue":["我們在天上的父，","我們","在","天上","的","父","願人都尊你的名為聖。","願","人","都","尊","你","名","為","聖","願你的國降臨；","國","降臨","願你的旨意行在地上，如同行在天上。","旨意","行","地上","如同","我們日用的飲食，今日賜給我們。","日用","飲食","今日","賜給","免我們的債，如同我們免了人的債。","免","債","了","不叫我們遇見試探；救我們脫離兇惡。","不","叫","遇見","試探","救","脫離","兇惡","因為國度、權柄、榮耀，全是你的，直到永遠。","因為","國度","權柄","榮耀","全","是","直到","永遠","阿們！","阿們"],"th":["ข้าแต่พระบิดาแห่งข้าพระองค์ทั้งหลาย ผู้ทรงสถิตในสวรรค์","ข้าแต่","พระบิดา","แห่ง","ข้าพระองค์","ทั้งหลาย","ผู้","ทรง","สถิต","ใน","สวรรค์","ขอให้พระนามของพระองค์เป็นที่เคารพสักการะ","ขอให้","พระนาม","ของ","พระองค์","เป็นที่","เคารพ","สักการะ","ขอให้แผ่นดินของพระองค์มาตั้งอยู่","แผ่นดิน","มา","ตั้งอยู่","ขอให้เป็นไปตามพระทัยของพระองค์ ในสวรรค์เป็นอย่างไร ก็ให้เป็นไปอย่างนั้นในแผ่นดินโลก","เป็นไป","ตาม","พระทัย","เป็น","อย่างไร","ก็","ให้","อย่างนั้น","แผ่นดินโลก","ขอทรงโปรดประทานอาหารประจำวันแก่ข้าพระองค์ทั้งหลายในกาลวันนี้","ขอ","โปรด","ประทาน","อาหาร","ประจำวัน","แก่","กาล","วันนี้","และขอทรงโปรดยกบาปผิดของข้าพระองค์ เหมือนข้าพระองค์ยกโทษผู้ที่ทำผิดต่อข้าพระองค์นั้น","และ","ยก","บาปผิด","เหมือน","ยกโทษ","ที่","ทำผิด","ต่อ","นั้น","และขออย่านำข้าพระองค์เข้าไปในการทดลอง แต่ขอให้พ้นจากซึ่งชั่วร้าย","อย่า","นำ","เข้าไป","การทดลอง","แต่","พ้น","จาก","ซึ่ง","ชั่วร้าย","เหตุว่าราชอำนาจและฤทธิ์เดชและพระสิริเป็นของพระองค์สืบๆไปเป็นนิตย์","เหตุว่า","ราชอำนาจ","ฤทธิ์เดช","พระสิริ","สืบๆ","ไป","เป็นนิตย์","อาเมน"],"ja":["てんにましますわれらの父よ、","てん","天","に","まします","われら","我ら","の","ちち","父","よ","願わくはみなをあがめさせたまえ。","ねがわくわ","願う","みな","名","お","あがめさせ","たまえ","みくにをきたらせたまえ。","みくに","国","きたらせ","来たる","みこころのてんになるごとく、ちにもなさせたまえ。","みこころ","なる","成る","ごとく","ち","地","も","なさせ","われらの日用のかてをきょうも与えたまえ。","にちよう","日用","かて","糧","きょう","今日","あたえ","与える","われらに罪を犯すものをわれらがゆるすごとく、われらの罪をもゆるしたまえ。","つみ","罪","おかす","犯す","もの","者","が","ゆるす","赦す","おも","ゆるし","われらを試みにあわせず、あくより救い出したまえ。","こころみ","試み","あわせず","あく","悪","より","すくいだし","救い出す","くにと力とさかえとは、限りなくなんじのものなればなり。","くに","と","ちから","力","さかえ","栄え","とわ","かぎりなく","限りない","なんじ","汝","物","なれば","なり","アーメン。","アーメン"]};
-
-const exists = p => access(p).then(() => true, () => false);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-let manifest = {};
-try { manifest = JSON.parse(await readFile(`${OUT}/manifest.json`, 'utf8')); } catch {}
-
-async function eleven(text, lang, voice) {
-  const [model_id, language_code] = MODEL[lang];
-  const url = `${API}/text-to-speech/${voice}?output_format=mp3_44100_64`;
-  const h = { 'xi-api-key': EL, 'content-type': 'application/json' };
-  let r = await fetch(url, { method: 'POST', headers: h, body: JSON.stringify({ text, model_id, language_code }) });
-  if (r.status === 400 || r.status === 422) r = await fetch(url, { method: 'POST', headers: h, body: JSON.stringify({ text, model_id }) });
-  return r;
-}
-async function azure(text) {
-  const esc = text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  return fetch(`https://${AZR}.tts.speech.microsoft.com/cognitiveservices/v1`, {
-    method: 'POST',
-    headers: { 'Ocp-Apim-Subscription-Key': AZ, 'Content-Type': 'application/ssml+xml',
-               'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'paternoster' },
-    body: `<speak version="1.0" xml:lang="zh-HK"><voice name="${AZ_VOICE}">${esc}</voice></speak>` });
-}
-
-// ---- arguments
+const KEY = process.env.ELEVENLABS_API_KEY;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const OUT = ROOT + 'www/audio';
 const argv = process.argv.slice(2);
+const flag = n => argv.includes(n);
 const opt = n => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
-const REDO = new Set((opt('--redo') || '').split(',').filter(Boolean));
-const LIST = opt('--list');
-const PICK = Object.fromEntries((opt('--voice') || '').split(',').filter(x => x.includes('=')).map(x => x.split('=')));
-let voice = argv.find(a => !a.startsWith('--') && !Object.values({ r: opt('--redo'), l: opt('--list'), v: opt('--voice') }).includes(a));
-// What "native" means per language: library language + accepted locales/accents.
-const NATIVE = { ja: { language: 'ja', locales: ['ja-JP'], accents: ['standard', 'tokyo', 'japanese'] },
-                 es: { language: 'es', locales: ['es-ES'], accents: ['peninsular', 'castilian', 'spain', 'spanish'] },
-                 fr: { language: 'fr', locales: ['fr-FR'], accents: ['parisian', 'standard', 'french'] },
-                 zh: { language: 'zh', locales: ['cmn-CN', 'zh-CN'], accents: ['standard', 'mandarin', 'beijing'] },
-                 th: { language: 'th', locales: ['th-TH'], accents: ['standard', 'central', 'thai', 'bangkok'] } };
-async function libraryVoices(lang) {
-  const n = NATIVE[lang]; const q = new URLSearchParams({ language: n.language, page_size: '100', sort: 'cloned_by_count' });
-  const r = await fetch(`${API}/shared-voices?${q}`, { headers: { 'xi-api-key': EL } });
-  if (!r.ok) throw new Error(`voice library ${r.status}: ${(await r.text()).slice(0, 200)}`);
-  const all = (await r.json()).voices || [];
-  const native = v => n.locales.includes(v.locale) || n.accents.some(a => (v.accent || '').toLowerCase().includes(a));
-  const calm = v => /narrat|audiobook|educat|inform|meditat|calm|soft|warm/i.test(`${v.use_case} ${v.descriptive} ${v.description}`);
-  const ok = all.filter(v => v.language === n.language && native(v) && !/kid|child|cartoon|anime|asmr|whisper|character/i.test(`${v.use_case} ${v.descriptive} ${v.description} ${v.name}`));
-  return ok.sort((a, b) => (calm(b) - calm(a)) || ((b.cloned_by_count || 0) - (a.cloned_by_count || 0)));
-}
-async function addVoice(v) {
-  const mine = await fetch(`${API}/voices`, { headers: { 'xi-api-key': EL } }).then(r => r.json()).catch(() => ({ voices: [] }));
-  const have = (mine.voices || []).find(x => x.voice_id === v.voice_id || x.name === `PN ${v.name}`);
-  if (have) return have.voice_id;
-  const r = await fetch(`${API}/voices/add/${v.public_owner_id}/${v.voice_id}`, {
-    method: 'POST', headers: { 'xi-api-key': EL, 'content-type': 'application/json' }, body: JSON.stringify({ new_name: `PN ${v.name}` }) });
-  if (!r.ok) throw new Error(`could not add "${v.name}" to your voices: ${r.status} ${(await r.text()).slice(0, 200)}`);
-  return (await r.json()).voice_id;
-}
-const show = v => `${v.name} | ${v.gender || '?'}, ${v.age || '?'} | ${v.accent || v.locale || '?'} | ${v.use_case || ''} | used by ${v.cloned_by_count || 0} | id ${v.voice_id}`;
-if (LIST) {
-  if (!EL) { console.error('Set ELEVENLABS_API_KEY first.'); process.exit(1); }
-  for (const v of (await libraryVoices(LIST)).slice(0, 15)) console.log(show(v));
-  process.exit(0);
-}
-const VOICE_FOR = {};
-for (const lang of REDO) {
-  if (!EL) break;
-  if (PICK[lang]) { VOICE_FOR[lang] = PICK[lang]; continue; }
-  const cands = await libraryVoices(lang);
-  if (!cands.length) { console.error(`No native ${lang} voice found in the library. Use --list ${lang}, then --voice ${lang}=<id>.`); process.exit(1); }
-  console.log(`\n${lang}: picked  ${show(cands[0])}`);
-  for (const v of cands.slice(1, 5)) console.log(`    other  ${show(v)}`);
-  VOICE_FOR[lang] = await addVoice(cands[0]);
-}
-if (EL && !voice) {
-  const r = await fetch(`${API}/voices`, { headers: { 'xi-api-key': EL } });
-  if (!r.ok) { console.error('ElevenLabs refused the key:', r.status, (await r.text()).slice(0, 200)); process.exit(1); }
-  const v = (await r.json()).voices[0];
-  voice = v.voice_id; console.log(`ElevenLabs voice: ${v.name} (${voice})`);
-}
-if (!EL) console.log('ELEVENLABS_API_KEY not set: skipping French, Spanish, Mandarin, Japanese, Thai.');
-if (!(AZ && AZR)) console.log('AZURE_SPEECH_KEY/REGION not set: Cantonese will use the phone voice.');
 
-let made = 0, failed = 0; const done = new Set();
-for (const [lang, texts] of Object.entries(jobs)) {
-  const useAz = lang === 'yue';
-  if (useAz ? !(AZ && AZR) : !(EL && MODEL[lang])) continue;
-  await mkdir(`${OUT}/${lang}`, { recursive: true }); manifest[lang] = manifest[lang] || {};
-  for (let i = 0; i < texts.length; i++) {
-    const file = `${lang}/${String(i).padStart(3, '0')}.mp3`;
-    if (REDO.size && !REDO.has(lang)) { manifest[lang][texts[i]] = file; continue; }
-    if (!(await exists(`${OUT}/${file}`)) || (REDO.has(lang) && !done.has(file))) {
-      const r = useAz ? await azure(texts[i]) : await eleven(texts[i], lang, VOICE_FOR[lang] || voice);
-      if (r.status === 429) { console.log('Rate limited, waiting 20 s'); await sleep(20000); i--; continue; }
-      if (!r.ok) { failed++; console.error(`Failed ${lang} "${texts[i]}": ${r.status} ${(await r.text()).slice(0, 160)}`); continue; }
-      await writeFile(`${OUT}/${file}`, Buffer.from(await r.arrayBuffer()));
-      made++; done.add(file); console.log('ok', file, texts[i]);
-    }
-    manifest[lang][texts[i]] = file;
+// Native-voice rules per language. Latin is not an ElevenLabs language: it is read by a native
+// Italian voice with Italian rules, which is how the church pronounces Latin (caelis = ché-lis).
+const LANG = {
+  la:  { label: 'Latin', queries: [{ language: 'it' }], code: 'it',
+         locales: ['it-IT'], accents: ['standard', 'italian', 'neutral', 'roman', 'central'], avoid: /swiss|sicil|napol|neapol|sardin/i,
+         models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
+  fr:  { label: 'French', queries: [{ language: 'fr' }], code: 'fr',
+         locales: ['fr-FR'], accents: ['parisian', 'standard', 'france', 'neutral', 'metropolitan'], avoid: /canad|québ|quebec|belg|swiss|afric|caribb|marseill|southern/i,
+         models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
+  es:  { label: 'Spanish (Spain)', queries: [{ language: 'es' }], code: 'es',
+         locales: ['es-ES'], accents: ['peninsular', 'castilian', 'spain', 'madrid', 'european', 'standard'], avoid: /mexic|latin|argentin|colomb|chile|caribb|peru|venez|cuba|puerto|andalu|canar/i,
+         models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
+  zh:  { label: 'Mandarin', queries: [{ language: 'zh' }], code: 'zh',
+         locales: ['cmn-CN', 'zh-CN'], accents: ['standard', 'mandarin', 'beijing', 'mainland', 'neutral', 'putonghua'], avoid: /taiwan|cantonese|hong kong|singapor|malaysia|sichuan|dongbei|northeast/i,
+         models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
+  yue: { label: 'Cantonese', queries: [{ language: 'yue' }, { language: 'zh', search: 'cantonese' }, { search: 'cantonese' }], code: 'yue',
+         locales: ['yue-HK', 'zh-HK', 'yue-CN'], accents: ['cantonese', 'hong kong', 'guangzhou'], must: /cantonese|hong kong|yue|廣東|粵/i, avoid: /taiwan|mandarin only/i,
+         models: ['eleven_v4', 'eleven_v3'] },
+  ja:  { label: 'Japanese', queries: [{ language: 'ja' }], code: 'ja',
+         locales: ['ja-JP'], accents: ['standard', 'tokyo', 'japanese', 'neutral', 'hyojungo'], avoid: /kansai|osaka|kyoto|hakata|tohoku/i,
+         models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
+};
+const NOT_FOR_PRAYER = /child|kid|cartoon|anime|asmr|whisper|character|villain|monster|robot|seduct|sexy|flirt|meme|game|trailer|announcer|hype|energetic|sales|advert|shout|crazy|angry|scary|horror/i;
+const CALM = /narrat|audiobook|educat|inform|meditat|calm|soft|warm|gentle|spiritual|relax|clear|sooth|documentary|reading|mature|deep|serene|peaceful|wise/i;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const exists = p => access(p).then(() => true, () => false);
+const hash = s => createHash('sha1').update(s).digest('hex').slice(0, 12);
+const H = (extra = {}) => ({ 'xi-api-key': KEY, ...extra });
+async function api(path, init = {}) {
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(API + path, { ...init, headers: H(init.headers) });
+    if (r.status === 429 && attempt < 6) { console.log('  rate limited, waiting 20 s'); await sleep(20000); continue; }
+    if (r.status >= 500 && attempt < 3) { await sleep(5000); continue; }
+    return r;
   }
 }
+const text = async r => (await r.text()).slice(0, 300);
+const fields = v => [v.accent, v.locale, v.language, v.description, v.descriptive, v.use_case, v.name,
+  ...(v.verified_languages || []).flatMap(x => [x.accent, x.locale, x.language])].filter(Boolean).join(' ');
+
+function nativeScore(v, L) {
+  const vls = [{ locale: v.locale, accent: v.accent, language: v.language }, ...(v.verified_languages || [])];
+  const all = fields(v);
+  if (L.avoid && L.avoid.test(vls.map(x => `${x.accent || ''} ${x.locale || ''}`).join(' '))) return -1;
+  if (L.must && !L.must.test(all)) return -1;
+  if (vls.some(x => x.locale && L.locales.includes(x.locale))) return 2;
+  if (vls.some(x => x.accent && L.accents.some(a => x.accent.toLowerCase().includes(a)))) return 1;
+  return 0;
+}
+async function candidates(id, freeTier) {
+  const L = LANG[id]; const seen = new Map();
+  for (const q of L.queries) {
+    for (const extra of [{}, { use_cases: 'narrative_story' }, { use_cases: 'informative_educational' }]) {
+      const qs = new URLSearchParams({ page_size: '100', ...q, ...extra });
+      const r = await api(`/shared-voices?${qs}`);
+      if (!r.ok) { console.log(`  library search ${qs} failed: ${r.status} ${await text(r)}`); continue; }
+      for (const v of (await r.json()).voices || []) seen.set(v.voice_id, v);
+    }
+  }
+  return [...seen.values()]
+    .filter(v => !NOT_FOR_PRAYER.test(`${v.use_case} ${v.descriptive} ${v.description} ${v.name}`))
+    .filter(v => !(freeTier && v.free_users_allowed === false))
+    .map(v => ({ v, n: nativeScore(v, L) }))
+    .filter(x => x.n > 0)
+    .map(x => ({ ...x, s: x.n * 10 + (CALM.test(fields(x.v)) ? 4 : 0) + (x.v.category === 'professional' ? 1 : 0)
+                         + Math.log10((x.v.cloned_by_count || 0) + 1) }))
+    .sort((a, b) => b.s - a.s).map(x => x.v);
+}
+const describe = v => [v.name, v.gender, v.age, v.accent || v.locale, v.use_case, v.descriptive].filter(Boolean).join(' · ');
+
+// ---------------------------------------------------------------- main
+if (!KEY) { console.error('Set ELEVENLABS_API_KEY first.'); process.exit(1); }
+const jobs = JSON.parse(await readFile(ROOT + 'scripts/audio-jobs.json', 'utf8'));
+const linesByLang = JSON.parse(await readFile(ROOT + 'scripts/audio-lines.json', 'utf8'));
+const pinsPath = ROOT + 'scripts/voices.json';
+const pins = JSON.parse(await readFile(pinsPath, 'utf8').catch(() => '{}'));
+let manifest = JSON.parse(await readFile(OUT + '/manifest.json', 'utf8').catch(() => '{}'));
+const wanted = (opt('--langs') || 'all') === 'all' ? Object.keys(jobs) : opt('--langs').split(',');
+const REDO = flag('--redo'), REPICK = flag('--repick'), AUDITION = flag('--audition'), KEEP = flag('--keep-voices');
+
+const sub = await api('/user/subscription');
+if (sub.status === 401) { console.error('ElevenLabs refused the key (401). Check the ELEVENLABS_API_KEY secret.'); process.exit(1); }
+const plan = sub.ok ? await sub.json() : {};
+const freeTier = (plan.tier || '').toLowerCase() === 'free';
+const left = plan.character_limit != null ? plan.character_limit - plan.character_count : null;
+console.log(`Plan: ${plan.tier || 'unknown'}${left != null ? `, ${left} credits left this period` : ''}`);
+const need = wanted.filter(l => jobs[l]).reduce((n, l) => n + jobs[l].reduce((a, t) => a + t.length, 0), 0);
+console.log(`This run needs about ${need} characters if every clip is remade.`);
+
+const mine = await api('/voices').then(r => r.ok ? r.json() : { voices: [] });
+const added = [];
+async function useVoice(pin) {
+  if ((mine.voices || []).some(x => x.voice_id === pin.voice_id)) return pin.voice_id;
+  if (!pin.public_owner_id) throw new Error(`voice ${pin.voice_id} is not on your account and has no public_owner_id`);
+  let r = await api(`/voices/add/${pin.public_owner_id}/${pin.voice_id}`, { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ new_name: `PN ${pin.lang} ${pin.name}`.slice(0, 60) }) });
+  if (!r.ok && /limit|slot|maximum/i.test(await r.clone().text())) {
+    // make room by removing voices an earlier Paternoster run left behind
+    for (const v of (mine.voices || []).filter(v => /^PN /.test(v.name))) await api(`/voices/${v.voice_id}`, { method: 'DELETE' });
+    r = await api(`/voices/add/${pin.public_owner_id}/${pin.voice_id}`, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ new_name: `PN ${pin.lang} ${pin.name}`.slice(0, 60) }) });
+  }
+  if (!r.ok) throw new Error(`could not add "${pin.name}" to your voices: ${r.status} ${await text(r)}`);
+  const id = (await r.json()).voice_id; added.push(id); return id;
+}
+async function tts(t, voiceId, L, state) {
+  const models = state.model ? [state.model] : L.models;
+  for (const model_id of models) {
+    const r = await api(`/text-to-speech/${voiceId}?output_format=mp3_44100_64`, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text: t, model_id, language_code: L.code }) });
+    if (r.ok) { state.model = model_id; return Buffer.from(await r.arrayBuffer()); }
+    const body = await text(r);
+    if (/quota|credits|insufficient/i.test(body)) throw Object.assign(new Error('Out of ElevenLabs credits: ' + body), { fatal: true });
+    if (!state.model && [400, 403, 404, 422].includes(r.status)) { console.log(`  ${model_id} not usable here (${r.status}), trying the next model`); continue; }
+    throw new Error(`${r.status} ${body}`);
+  }
+  throw new Error('no model accepted this language');
+}
+
+const report = [];
+let failedTotal = 0, fatal = null;
+for (const id of wanted) {
+  const L = LANG[id]; if (!L || !jobs[id]) { console.log(`Skipping ${id}: unknown language.`); continue; }
+  console.log(`\n== ${L.label} (${id})`);
+  let pin = pins[id];
+  let cands = [];
+  if (!pin || REPICK || AUDITION) cands = await candidates(id, freeTier);
+  if (!pin || REPICK) {
+    if (!cands.length) { console.log(`  No native ${L.label} voice found in the library.`); report.push({ id, error: 'no native voice found' }); failedTotal++; continue; }
+    const v = cands[0];
+    pin = pins[id] = { lang: id, voice_id: v.voice_id, public_owner_id: v.public_owner_id, name: v.name, about: describe(v), preview: v.preview_url || '' };
+  }
+  console.log(`  voice: ${pin.about || pin.name} (${pin.voice_id})`);
+  if (AUDITION && cands.length) {
+    const dir = ROOT + `audition/${id}`; await rm(dir, { recursive: true, force: true }); await mkdir(dir, { recursive: true });
+    let k = 0;
+    for (const v of cands.slice(0, 4)) {
+      k++; if (!v.preview_url) continue;
+      const r = await fetch(v.preview_url); if (!r.ok) continue;
+      const slug = v.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'voice';
+      await writeFile(`${dir}/${k}-${slug}${v.voice_id === pin.voice_id ? '-PICKED' : ''}.mp3`, Buffer.from(await r.arrayBuffer()));
+    }
+    report.push({ id, alternatives: cands.slice(0, 4).map(v => ({ name: v.name, id: v.voice_id, owner: v.public_owner_id, about: describe(v), picked: v.voice_id === pin.voice_id })) });
+  }
+
+  let voiceId;
+  try { voiceId = await useVoice(pin); }
+  catch (e) { console.log('  ' + e.message); report.push({ id, error: e.message }); failedTotal++; continue; }
+
+  const texts = jobs[id]; const tmp = `${OUT}/.tmp-${id}`; const old = manifest[id] || {};
+  await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
+  const map = {}; const state = { model: pin.model || null }; let made = 0, kept = 0, failed = 0;
+  for (const t of texts) {
+    const file = `${id}/${hash(t)}.mp3`;
+    if (!REDO && old[t] && await exists(`${OUT}/${old[t]}`)) {
+      await writeFile(`${tmp}/${hash(t)}.mp3`, await readFile(`${OUT}/${old[t]}`)); map[t] = file; kept++; continue;
+    }
+    try { await writeFile(`${tmp}/${hash(t)}.mp3`, await tts(t, voiceId, L, state)); map[t] = file; made++; }
+    catch (e) { failed++; console.log(`  failed "${t}": ${e.message}`); if (e.fatal) { fatal = e.message; break; } }
+  }
+  if (failed) {
+    console.log(`  ${failed} clips failed, so ${L.label} keeps its previous audio.`);
+    await rm(tmp, { recursive: true, force: true }); failedTotal += failed;
+    report.push({ id, error: `${failed} clips failed`, voice: pin });
+  } else {
+    await rm(`${OUT}/${id}`, { recursive: true, force: true }); await rename(tmp, `${OUT}/${id}`);
+    manifest[id] = map; pin.model = state.model || pin.model; pin.made = new Date().toISOString().slice(0, 10);
+    console.log(`  done: ${made} new, ${kept} kept, model ${pin.model}`);
+    report.push({ id, ok: true, made, kept, voice: pin, lineClips: (linesByLang[id] || []).map(t => map[t]) });
+  }
+  if (fatal) break;
+}
+
+for (const id of added) if (!KEEP) await api(`/voices/${id}`, { method: 'DELETE' });
 await mkdir(OUT, { recursive: true });
-await writeFile(`${OUT}/manifest.json`, JSON.stringify(manifest));
-console.log(`Done: ${made} new clips, ${failed} failed. Manifest at ${OUT}/manifest.json`);
-if (failed) process.exitCode = 2;
+await writeFile(OUT + '/manifest.json', JSON.stringify(manifest));
+await writeFile(pinsPath, JSON.stringify(pins, null, 2) + '\n');
+await mkdir(ROOT + 'audition', { recursive: true });
+await writeFile(ROOT + 'audition/run.json', JSON.stringify({ date: new Date().toISOString(), plan: plan.tier, report }, null, 2));
+if (fatal) { console.error('\n' + fatal); process.exit(2); }
+console.log(`\nFinished. ${failedTotal ? failedTotal + ' problems, see above.' : 'No problems.'}`);
+process.exit(failedTotal ? 2 : 0);

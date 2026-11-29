@@ -1,0 +1,73 @@
+name: Make audio
+# Picks a native ElevenLabs voice per language, makes all clips, checks them with Whisper,
+# commits them and starts a new APK build.
+# Needs the repository secret ELEVENLABS_API_KEY (Settings > Secrets and variables > Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      langs: { description: "Languages, comma-separated (la,fr,es,zh,yue,ja) or all", default: "all" }
+      redo:  { description: "Remake clips that already exist", type: boolean, default: true }
+      repick: { description: "Choose new voices even if some are pinned", type: boolean, default: false }
+  push:
+    branches: [main]
+    paths: [scripts/audio-request.json]
+permissions:
+  contents: write
+  actions: write
+concurrency: audio
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the key is set
+        id: key
+        env: { K: "${{ secrets.ELEVENLABS_API_KEY }}" }
+        run: |
+          if [ -z "$K" ]; then
+            echo "::warning::No ELEVENLABS_API_KEY secret yet. Add it under Settings > Secrets and variables > Actions, then run Make audio again."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok == 'true'
+        with: { node-version: 22 }
+      - name: Read the request
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "LANGS=${{ inputs.langs }}" >> "$GITHUB_ENV"
+            echo "FLAGS=${{ inputs.redo && '--redo' || '' }} ${{ inputs.repick && '--repick' || '' }}" >> "$GITHUB_ENV"
+          else
+            node -e 'const r=require("./scripts/audio-request.json");console.log("LANGS="+(r.langs||"all"));console.log("FLAGS="+(r.redo?"--redo ":"")+(r.repick?"--repick":""))' >> "$GITHUB_ENV"
+          fi
+      - name: Make the clips
+        id: make
+        if: steps.key.outputs.ok == 'true'
+        env: { ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}" }
+        run: |
+          code=0; node scripts/make-audio.mjs --langs "$LANGS" $FLAGS --audition || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 1 ]; then exit 1; fi
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'true'
+        with: { python-version: "3.11" }
+      - name: Check the clips with Whisper
+        if: steps.key.outputs.ok == 'true'
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper==1.1.1
+          python scripts/check-audio.py
+          cat audition/check.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit and start a new APK build
+        if: steps.key.outputs.ok == 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "paternoster-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A www/audio scripts/voices.json audition
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Audio: $LANGS (${{ github.run_number }})"
+          git push
+          gh workflow run build-apk.yml --ref main
+      - name: Report clip failures
+        if: steps.key.outputs.ok == 'true' && steps.make.outputs.code == '2'
+        run: echo "::warning::Some clips failed; those languages kept their old audio. See the Make the clips step." && exit 1
