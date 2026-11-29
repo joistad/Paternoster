@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+  <radialGradient id="gSky" cx="50%" cy="44%" r="75%">
+    <stop offset="0" stop-color="#2c47ad"/><stop offset=".45" stop-color="#1b2c78"/><stop offset="1" stop-color="#0a1136"/>
+  </radialGradient>
+  <radialGradient id="gHalo" cx="512" cy="516" r="300" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".3" stop-color="#e9c46a" stop-opacity=".2"/>
+    <stop offset=".7" stop-color="#e9c46a" stop-opacity=".05"/><stop offset="1" stop-color="#e9c46a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#e2bd66"/></linearGradient>
+  <linearGradient id="gShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b88a2c"/><stop offset="1" stop-color="#8a6417"/></linearGradient>
+  <linearGradient id="gArch" x1="0" y1="274" x2="0" y2="790" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fbeab2"/><stop offset=".45" stop-color="#e2bd66"/><stop offset=".8" stop-color="#e2bd66" stop-opacity=".55"/><stop offset="1" stop-color="#e2bd66" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="gBead" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#e2bd66"/><stop offset="1" stop-color="#8a6417"/></radialGradient>
+  <linearGradient id="gDoor" x1="0" y1="274" x2="0" y2="790" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#3554c4" stop-opacity=".55"/><stop offset=".6" stop-color="#2a43a3" stop-opacity=".25"/><stop offset="1" stop-color="#2a43a3" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#gSky)"/>
+<path d="M262.0,303.0L265.0,315.0L277.0,318.0L265.0,321.0L262.0,333.0L259.0,321.0L247.0,318.0L259.0,315.0Z" fill="#e2bd66" fill-opacity="0.6"/>
+<path d="M756.0,301.0L758.2,309.8L767.0,312.0L758.2,314.2L756.0,323.0L753.8,314.2L745.0,312.0L753.8,309.8Z" fill="#e2bd66" fill-opacity="0.5"/>
+<path d="M806.0,492.0L807.6,498.4L814.0,500.0L807.6,501.6L806.0,508.0L804.4,501.6L798.0,500.0L804.4,498.4Z" fill="#e2bd66" fill-opacity="0.4"/>
+<path d="M226.0,531.0L227.8,538.2L235.0,540.0L227.8,541.8L226.0,549.0L224.2,541.8L217.0,540.0L224.2,538.2Z" fill="#e2bd66" fill-opacity="0.42"/>
+<path d="M285.0,717.0L287.2,725.8L296.0,728.0L287.2,730.2L285.0,739.0L282.8,730.2L274.0,728.0L282.8,725.8Z" fill="#e2bd66" fill-opacity="0.45"/>
+<path d="M748.0,691.0L751.0,703.0L763.0,706.0L751.0,709.0L748.0,721.0L745.0,709.0L733.0,706.0L745.0,703.0Z" fill="#e2bd66" fill-opacity="0.55"/>
+<path d="M712.0,215.0L713.4,220.6L719.0,222.0L713.4,223.4L712.0,229.0L710.6,223.4L705.0,222.0L710.6,220.6Z" fill="#e2bd66" fill-opacity="0.38"/>
+<path d="M316.0,219.0L317.4,224.6L323.0,226.0L317.4,227.4L316.0,233.0L314.6,227.4L309.0,226.0L314.6,224.6Z" fill="#e2bd66" fill-opacity="0.36"/>
+<path d="M222.0,415.0L223.0,419.0L227.0,420.0L223.0,421.0L222.0,425.0L221.0,421.0L217.0,420.0L221.0,419.0Z" fill="#e2bd66" fill-opacity="0.3"/>
+<path d="M800.0,604.0L801.2,608.8L806.0,610.0L801.2,611.2L800.0,616.0L798.8,611.2L794.0,610.0L798.8,608.8Z" fill="#e2bd66" fill-opacity="0.32"/>
+<path d="M120.0,168.0L122.4,177.6L132.0,180.0L122.4,182.4L120.0,192.0L117.6,182.4L108.0,180.0L117.6,177.6Z" fill="#e2bd66" fill-opacity="0.4"/>
+<path d="M910.0,140.0L912.0,148.0L920.0,150.0L912.0,152.0L910.0,160.0L908.0,152.0L900.0,150.0L908.0,148.0Z" fill="#e2bd66" fill-opacity="0.35"/>
+<path d="M90.0,791.0L91.8,798.2L99.0,800.0L91.8,801.8L90.0,809.0L88.2,801.8L81.0,800.0L88.2,798.2Z" fill="#e2bd66" fill-opacity="0.3"/>
+<path d="M930.0,848.0L932.4,857.6L942.0,860.0L932.4,862.4L930.0,872.0L927.6,862.4L918.0,860.0L927.6,857.6Z" fill="#e2bd66" fill-opacity="0.35"/>
+<path d="M500.0,72.0L501.6,78.4L508.0,80.0L501.6,81.6L500.0,88.0L498.4,81.6L492.0,80.0L498.4,78.4Z" fill="#e2bd66" fill-opacity="0.3"/>
+<path d="M540.0,942.0L541.6,948.4L548.0,950.0L541.6,951.6L540.0,958.0L538.4,951.6L532.0,950.0L538.4,948.4Z" fill="#e2bd66" fill-opacity="0.3"/>
+</svg>

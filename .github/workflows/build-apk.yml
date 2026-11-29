@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - run: test -f www/audio/manifest.json || echo "::warning::No audio clips in www/audio; the app will use the phone voice."
       - run: npx cap add android
+      - name: App icon and splash screen from assets/
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#121d50' --iconBackgroundColorDark '#121d50' --splashBackgroundColor '#121d50' --splashBackgroundColorDark '#121d50'
       - run: npx cap sync android
       - name: Allow slow Gradle downloads
         run: sed -i 's/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties && grep -q networkTimeout android/gradle/wrapper/gradle-wrapper.properties || echo networkTimeout=120000 >> android/gradle/wrapper/gradle-wrapper.properties
