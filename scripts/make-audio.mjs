@@ -47,7 +47,7 @@ const LANG = {
          locales: ['ja-JP'], accents: ['standard', 'tokyo', 'japanese', 'neutral', 'hyojungo'], avoid: /kansai|osaka|kyoto|hakata|tohoku/i,
          models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
 };
-const NOT_FOR_PRAYER = /child|kid|cartoon|anime|asmr|whisper|character|villain|monster|robot|seduct|sexy|flirt|meme|game|trailer|announcer|hype|energetic|sales|advert|shout|crazy|angry|scary|horror/i;
+const NOT_FOR_PRAYER = /child|kid|cartoon|anime|asmr|whisper|character|villain|monster|robot|seduct|sexy|flirt|meme|game|trailer|announcer|hype|energetic|sales|advert|shout|crazy|angry|scary|horror|suspense|cinematic|dramatic|guttural|raspy|gravel|modulated|epic|intense|thrill|villain/i;
 const CALM = /narrat|audiobook|educat|inform|meditat|calm|soft|warm|gentle|spiritual|relax|clear|sooth|documentary|reading|mature|deep|serene|peaceful|wise/i;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -69,6 +69,8 @@ const fields = v => [v.accent, v.locale, v.language, v.description, v.descriptiv
 function nativeScore(v, L) {
   const vls = [{ locale: v.locale, accent: v.accent, language: v.language }, ...(v.verified_languages || [])];
   const all = fields(v);
+  const home = L.queries[0].language;  // the voice's own first language must be this one, not just "verified" for it
+  if (v.language && home && v.language !== home && !(home === 'yue' && v.language === 'zh')) return -1;
   if (L.avoid && L.avoid.test(vls.map(x => `${x.accent || ''} ${x.locale || ''}`).join(' '))) return -1;
   if (L.must && !L.must.test(all)) return -1;
   if (vls.some(x => x.locale && L.locales.includes(x.locale))) return 2;
@@ -94,7 +96,7 @@ async function candidates(id, freeTier) {
                          + Math.log10((x.v.cloned_by_count || 0) + 1) }))
     .sort((a, b) => b.s - a.s).map(x => x.v);
 }
-const describe = v => [v.name, v.gender, v.age, v.accent || v.locale, v.use_case, v.descriptive].filter(Boolean).join(' · ');
+const describe = v => [v.name, v.gender, v.age, v.language && `lang ${v.language}`, v.locale, v.accent, v.use_case, v.descriptive].filter(Boolean).join(' · ');
 
 // ---------------------------------------------------------------- main
 if (!KEY) { console.error('Set ELEVENLABS_API_KEY first.'); process.exit(1); }

@@ -1,6 +1,6 @@
 {
-  "langs": "all",
+  "langs": "la,yue,ja",
   "redo": true,
   "repick": false,
-  "note": "Run 2: show ElevenLabs answers"
+  "note": "Run 3: calmer voices for Latin, Cantonese, Japanese"
 }
