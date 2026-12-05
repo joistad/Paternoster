@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style><script src="capacitor.js"></script></head><body><meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="The Lord's Prayer word by word in Latin, French, Spanish, Mandarin, Cantonese and Japanese: tap any word to hear it, see its dictionary form and grammar, and learn the prayer by heart."><meta name="theme-color" content="#121d50"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style><script src="capacitor.js"></script></head><body><meta name="claude:viewport-fit-sides" content="cover">
 <title>Paternoster</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&family=Noto+Serif+SC:wght@500&family=Noto+Serif+HK:wght@500&family=Noto+Serif+JP:wght@500&display=swap">
 <style>
@@ -386,7 +386,7 @@ function renderWatch() {
   if (!watchOpen) { pl.innerHTML = ''; delete pl.dataset.v; return; }
   if (pl.dataset.v === v.id) return;
   pl.dataset.v = v.id;
-  pl.innerHTML = APP
+  pl.innerHTML = HAS_CLIPS
     ? `<iframe src="https://www.youtube.com/embed/${v.id}?playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}" title="${esc(L.en)} recording of the Lord's Prayer" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
     : `<a class="off" href="${watchUrl}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path d="M5 3v10l8.5-5z" fill="currentColor"/></svg><b>Play on YouTube</b><span>Videos play right here in the app. This web preview cannot embed them.</span></a>`;
 }
