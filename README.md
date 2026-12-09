@@ -46,7 +46,7 @@ The prayer works for this because it is short, you already know the meaning, and
 - **Saying don't**: "lead us not into temptation"
 - **Where, into and from**: in heaven, into temptation, from evil
 
-Learn it by heart in one language and you have a small, solid map of how that language works. Learn it in several and you can lay them side by side and see each one solve the same sentence its own way. That is what the "In all six" view in this app is for.
+The app includes specific grammar notes relevant for each language, both line-by-line and at the end. 
 
 ## Install
 
