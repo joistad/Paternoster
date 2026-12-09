@@ -5,9 +5,9 @@
 <p align="center"><b>Learn the Lord's Prayer by heart in six languages, word by word.</b></p>
 
 <p align="center">
-  <a href="https://joistad.github.io/paternoster-android/"><b>Open the web app</b></a>
+  <a href="https://joistad.github.io/paternoster/"><b>Open the web app</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/joistad/paternoster-android/releases/latest/download/Paternoster.apk"><b>Download the Android app (APK)</b></a>
+  <a href="https://github.com/joistad/paternoster/releases/latest/download/Paternoster.apk"><b>Download the Android app (APK)</b></a>
 </p>
 
 ---
@@ -25,11 +25,23 @@ Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Canto
 
 The texts are the ones in common use: the Roman Missal (Latin), the 2017 liturgical text (French), the common liturgical text (Spanish), the 1919 Union Version (Mandarin, and the same text read in Cantonese), and the classical Japanese text of 1880.
 
+## Why one prayer
+
+I come to a new language already knowing this text. The English sits under every line, so the meaning is settled and I can listen for how the language says something familiar. The same prayer is there in Latin, French, Spanish, Mandarin, Cantonese and Japanese: the same lines, and the same small vocabulary, father, name, kingdom, will, bread, forgive, temptation. A few lines hold a way of addressing someone, a possessive, a relative clause, a wish, a command, a negation and a comparison. Those jobs repeat in every language, so the next language is a comparison I can set beside the last.
+
+**In all six**, on any line, puts the six versions side by side, and I can hear each one. I stay with a sentence whose meaning I already have, and I listen for what each language does with it.
+
+The notes help while a line is still loose in my memory. **Grammar notes**, at the top, turns them on. Under the line, each note is a short heading and a few sentences on the one point that line is using: a case, the subjunctive, a particle, a piece of the classical Japanese. I tap the word. The card shows the meaning and the form used in the prayer. When the prayer uses a different shape from the dictionary form, the card gives that too: the infinitive, the singular or the plain form. I can hear the word again, slowly. I learn the line with the notes open. To test it, I switch to **Initials** or **Veiled**, turn the notes off, and say the line from the English before I tap to check. If a point slips, **Grammar in this prayer**, under the lines, lists every note for that language and jumps back to it.
+
+[![Tim Ferriss, How to Learn a New Language Fast](https://img.youtube.com/vi/Axwz5vgdo8w/hqdefault.jpg)](https://www.youtube.com/watch?v=Axwz5vgdo8w&t=32s)
+
+*Tim Ferriss, "How to Learn a New Language Fast," on Cardinal Mezzofanti learning languages from the Lord's Prayer. The story starts at 0:32.*
+
 ## Install
 
-**Web app:** open [joistad.github.io/paternoster-android](https://joistad.github.io/paternoster-android/) on any phone or computer. On a phone you can add it to your home screen from the browser menu.
+**Web app:** open [joistad.github.io/paternoster](https://joistad.github.io/paternoster/) on any phone or computer. On a phone you can add it to your home screen from the browser menu.
 
-**Android:** download [Paternoster.apk](https://github.com/joistad/paternoster-android/releases/latest/download/Paternoster.apk) on your phone and open it. Android will ask you to allow installs from your browser or file manager; allow it once. Every new release installs as an update over the previous one. All builds are listed under [Releases](https://github.com/joistad/paternoster-android/releases).
+**Android:** download [Paternoster.apk](https://github.com/joistad/paternoster/releases/latest/download/Paternoster.apk) on your phone and open it. Android will ask you to allow installs from your browser or file manager; allow it once. Every new release installs as an update over the previous one. All builds are listed under [Releases](https://github.com/joistad/paternoster/releases).
 
 ## Credits
 
