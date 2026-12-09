@@ -2,7 +2,7 @@
 
 <h1 align="center">Paternoster</h1>
 
-<p align="center"><b>Learn the Lord's Prayer by heart in six languages, word by word.</b></p>
+<p align="center"><b>Learn the Lord's Prayer by heart in fourteen languages, word by word.</b></p>
 
 <p align="center">
   <a href="https://joistad.github.io/paternoster/"><b>Open the web app</b></a>
@@ -12,18 +12,18 @@
 
 ---
 
-Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Cantonese and Japanese**, one line at a time, and helps you learn it by heart.
+Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Cantonese, Japanese, English, German, Italian, Portuguese, Korean, Russian, Hindi and Arabic**, one line at a time, and helps you learn it by heart. Pick up to eight of them to keep in your row.
 
 - **Tap any word** to hear it, see what it means, its dictionary form (the infinitive, the singular, the plain form) and its grammar.
 - **Hear each line, or the whole prayer**, read by a native voice.
 - **Test yourself**: hide the lines, or show only the first letter of each word, then tap to check and mark the lines you know.
-- **Colour coding** you can switch on and off: gender for Latin, French and Spanish nouns; tones for Mandarin and Cantonese; pitch accent for Japanese.
-- **Readings** on and off: pinyin, Jyutping and furigana.
+- **Colour coding** you can switch on and off: noun gender for the European languages, Hindi and Arabic; tones for Mandarin and Cantonese; pitch accent for Japanese.
+- **Readings** on and off: pinyin, Jyutping, furigana, Korean and Hindi romanisation, Russian stress marks and Arabic vowel signs.
 - **Grammar notes** on every line: cases, the subjunctive, particles, classical Japanese and more.
-- **In all six**: compare any line across all six languages.
+- **Side by side**: compare any line across your chosen languages.
 - **Watch it prayed**: a recording of the whole prayer in each language, played in the app.
 
-The texts are the ones in common use: the Roman Missal (Latin), the 2017 liturgical text (French), the common liturgical text (Spanish), the 1919 Union Version (Mandarin, and the same text read in Cantonese), and the classical Japanese text of 1880.
+The texts are the ones in common use: the Roman Missal (Latin), the 2017 liturgical text (French), the common liturgical text (Spanish), the 1919 Union Version (Mandarin, and the same text read in Cantonese), the classical Japanese text of 1880, the traditional English text, the 1971 ecumenical German text, the 2020 Italian Missal, the Brazilian liturgical text (Portuguese), the Catholic Korean text, the Russian Synodal Bible, the Hindi Bible and the Van Dyck Arabic Bible.
 
 ## Why the Lord's Prayer?
 
