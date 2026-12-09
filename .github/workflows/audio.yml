@@ -68,6 +68,7 @@ jobs:
           git commit -m "Audio: $LANGS (${{ github.run_number }})"
           git pull --rebase origin main && git push
           gh workflow run build-apk.yml --ref main
+          gh workflow run pages.yml --ref main
       - name: Report clip failures
         if: steps.key.outputs.ok == 'true' && steps.make.outputs.code == '2'
         run: echo "::warning::Some clips failed; those languages kept their old audio. See the Make the clips step." && exit 1

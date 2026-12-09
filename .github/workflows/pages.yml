@@ -1,5 +1,6 @@
 name: Web app
 # Publishes www/ (the same app, with all audio clips) to GitHub Pages on every push to main.
+# The Make audio workflow also starts it after committing new clips.
 on:
   push:
     branches: [main]
