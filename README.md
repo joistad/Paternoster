@@ -21,7 +21,7 @@ Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Canto
 - **Readings** on and off: pinyin, Jyutping, furigana, Korean and Hindi romanisation, Russian stress marks and Arabic vowel signs.
 - **Grammar notes** on every line: cases, the subjunctive, particles, classical Japanese and more.
 - **Side by side**: compare any line across your chosen languages.
-- **Watch it prayed**: a recording of the whole prayer in each language, played in the app.
+- **Watch it prayed**: a recording of the whole prayer in each language embedded from YouTube, played in the app.
 
 ## Why the Lord's Prayer?
 
