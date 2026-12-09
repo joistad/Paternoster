@@ -25,17 +25,28 @@ Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Canto
 
 The texts are the ones in common use: the Roman Missal (Latin), the 2017 liturgical text (French), the common liturgical text (Spanish), the 1919 Union Version (Mandarin, and the same text read in Cantonese), and the classical Japanese text of 1880.
 
-## Why one prayer
+## Why the Lord's Prayer?
 
-I come to a new language already knowing this text. The English sits under every line, so the meaning is settled and I can listen for how the language says something familiar. The same prayer is there in Latin, French, Spanish, Mandarin, Cantonese and Japanese: the same lines, and the same small vocabulary, father, name, kingdom, will, bread, forgive, temptation. A few lines hold a way of addressing someone, a possessive, a relative clause, a wish, a command, a negation and a comparison. Those jobs repeat in every language, so the next language is a comparison I can set beside the last.
-
-**In all six**, on any line, puts the six versions side by side, and I can hear each one. I stay with a sentence whose meaning I already have, and I listen for what each language does with it.
-
-The notes help while a line is still loose in my memory. **Grammar notes**, at the top, turns them on. Under the line, each note is a short heading and a few sentences on the one point that line is using: a case, the subjunctive, a particle, a piece of the classical Japanese. I tap the word. The card shows the meaning and the form used in the prayer. When the prayer uses a different shape from the dictionary form, the card gives that too: the infinitive, the singular or the plain form. I can hear the word again, slowly. I learn the line with the notes open. To test it, I switch to **Initials** or **Veiled**, turn the notes off, and say the line from the English before I tap to check. If a point slips, **Grammar in this prayer**, under the lines, lists every note for that language and jumps back to it.
+Cardinal Giuseppe Mezzofanti (1774–1849), a Bologna priest said to have spoken at least thirty languages, often began a new one by asking a native speaker to recite the Lord's Prayer. He already knew exactly what it meant, so he could listen for how the language put it together. Tim Ferriss later picked up the story and built his own version of the trick: a short set of sentences that shows a language's grammar on a single page:
 
 [![Tim Ferriss, How to Learn a New Language Fast](https://img.youtube.com/vi/Axwz5vgdo8w/hqdefault.jpg)](https://www.youtube.com/watch?v=Axwz5vgdo8w&t=32s)
 
 *Tim Ferriss, "How to Learn a New Language Fast," on Cardinal Mezzofanti learning languages from the Lord's Prayer. The story starts at 0:32.*
+
+The prayer works for this because it is short, you already know the meaning, and it packs a lot of everyday grammar into a few lines:
+
+- **Talking to someone**: "Our Father…" (the form you use to call or address a person)
+- **Belonging**: our Father, your name, your kingdom, our bread
+- **Describing with a clause**: "…who art in heaven"
+- **Wishes**: "hallowed be your name", "your kingdom come" (in many languages a verb form of its own)
+- **Things being done**: "your will be done"
+- **Asking and commanding**: "give us", "forgive us", "deliver us"
+- **Who gives what to whom**: "give *us* this day our daily *bread*"
+- **Comparing**: "on earth as in heaven", "as we forgive"
+- **Saying don't**: "lead us not into temptation"
+- **Where, into and from**: in heaven, into temptation, from evil
+
+Learn it by heart in one language and you have a small, solid map of how that language works. Learn it in several and you can lay them side by side and see each one solve the same sentence its own way. That is what the "In all six" view in this app is for.
 
 ## Install
 
