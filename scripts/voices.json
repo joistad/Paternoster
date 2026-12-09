@@ -60,5 +60,85 @@
     "chosen": "by Jon",
     "model": "eleven_v4",
     "made": "2026-11-29"
+  },
+  "en": {
+    "lang": "en",
+    "voice_id": "l30f87tf05uxyknGdDw6",
+    "public_owner_id": "655db62473dfb65f630c66cab2df71a87da6f912f5ac05ca869b852e1b7f9489",
+    "name": "Alistair - Clear, Neutral and Informative",
+    "about": "Alistair - Clear, Neutral and Informative · male · middle_aged · lang en · en-GB · british · informative_educational · neutral",
+    "preview": "https://api.us.elevenlabs.io/v1/voices/l30f87tf05uxyknGdDw6/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoib3ZtTWtaVkM0YWh3NFZad1Y4Q1kwa0U0TlNoMiIsImZpbGVuYW1lIjoidUVVOFR6NThuWmdXQmd6bkVmUlQubXAzIiwidGltZXN0YW1wIjoxNzk2ODUwMDAwMDAwMDAwfQ%3D%3D",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "de": {
+    "lang": "de",
+    "voice_id": "Cqbq4nsuUe1we6J45miU",
+    "public_owner_id": "2cf3785cce84abdefb1ef5e0d850a14e8566318dcfc9240163df12ad681955ae",
+    "name": "Helmut - Clear and Confident",
+    "about": "Helmut - Clear and Confident · male · middle_aged · lang de · de-DE · standard · informative_educational · professional",
+    "preview": "https://api.us.elevenlabs.io/v1/voices/Cqbq4nsuUe1we6J45miU/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJhODYyNzkzOGI2MDM0NGNhYTZmYjgxY2U1NGE0YTA1ZCIsImZpbGVuYW1lIjoicHB1QXZNY2g4Zk1zckxTeHNqTlIubXAzIiwidGltZXN0YW1wIjoxNzk2ODUwMDAwMDAwMDAwfQ%3D%3D",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "it": {
+    "lang": "it",
+    "voice_id": "f8NAZK1ciwrVujah7clz",
+    "public_owner_id": "2e171b7c0d34b61fa3172f3d0a75864c8a1385d52f70a07adec75ed49e106ddf",
+    "name": "Valerio – Warm Italian Storyteller",
+    "about": "Valerio – Warm Italian Storyteller · male · middle_aged · lang it · it-IT · romanesco · narrative_story · deep",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/7ad7729815294b27be4d570a9174d33e/voices/f8NAZK1ciwrVujah7clz/6e716c17-c86d-4664-83a7-3813b4dfab6c.mp3",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "pt": {
+    "lang": "pt",
+    "voice_id": "6pQlwCgfwffNdI3jjzM6",
+    "public_owner_id": "664087a39b1ad9a5f663b823fdb0724ffed710be6de9ee4f956022a6b0587c58",
+    "name": "Fernando Borges - Urgent and Encouraging",
+    "about": "Fernando Borges - Urgent and Encouraging · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · classy",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/VZSRBVbFX3cquLXCUXO6KMpsJLg2/voices/6pQlwCgfwffNdI3jjzM6/a82e910d-b21d-469d-a2e2-fd0d4d836d40.mp3",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "ko": {
+    "lang": "ko",
+    "voice_id": "KlstlYt9VVf3zgie2Oht",
+    "public_owner_id": "98b0a9a9ec7363c02603024a30a594046055d61684f436bd3c4a89cf305829d5",
+    "name": "Sola - Warm, Clear and Rich",
+    "about": "Sola - Warm, Clear and Rich · female · young · lang ko · ko-KR · seoul · informative_educational · professional",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/D5AP0s8vPrVWmRszCNpkn87AduE3/voices/KlstlYt9VVf3zgie2Oht/8KHJLJ2nRVY3BnfXm09h.mp3",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "ru": {
+    "lang": "ru",
+    "voice_id": "zWSsRd3J6WyZFl12aGMB",
+    "public_owner_id": "d792c230feff3ba49e95ba1aac15edd75580e2d43a9d7130eabfd2a64e754e0b",
+    "name": "Alan - Soft, Hasty and Warm",
+    "about": "Alan - Soft, Hasty and Warm · male · middle_aged · lang ru · ru-RU · saint petersburg · informative_educational · classy",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/qG9rOBCpLyPg2xSlVKNtDz3yUDQ2/voices/zWSsRd3J6WyZFl12aGMB/yDoTZXdpirzFPgMCe0YQ.mp3",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "hi": {
+    "lang": "hi",
+    "voice_id": "LHJy3mhZWsvhUjy0zUM1",
+    "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+    "name": "Amrut Deshmukh - Educational Hindi Voice",
+    "about": "Amrut Deshmukh - Educational Hindi Voice · male · middle_aged · lang hi · hi-IN · standard · informative_educational · professional",
+    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/LHJy3mhZWsvhUjy0zUM1/WFLyTtbPFsIiyKu9DVPY.mp3",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
+  },
+  "ar": {
+    "lang": "ar",
+    "voice_id": "G1HOkzin3NMwRHSq60UI",
+    "public_owner_id": "9e62cc6ba57045dcdffe0ca6a132e08a915bd9618cf612c5fb4dc8cd043504f1",
+    "name": "Chaouki - Deep, Clear and Engaging",
+    "about": "Chaouki - Deep, Clear and Engaging · male · middle_aged · lang ar · ar-SA · modern standard · informative_educational · confident",
+    "preview": "https://api.us.elevenlabs.io/v1/voices/G1HOkzin3NMwRHSq60UI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkZDUxYzYyYzNkNDc0MDdmOGU3YjhkZjQxNTVlNWI3NyIsImZpbGVuYW1lIjoiRkNwTE9LWEt6ZFY5eFpqcUxvYVcubXAzIiwidGltZXN0YW1wIjoxNzk2ODUwMDAwMDAwMDAwfQ%3D%3D",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
   }
 }
