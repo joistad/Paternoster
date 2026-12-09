@@ -41,7 +41,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .wrap{max-width:38rem;margin:0 auto}
 
 /* masthead */
-.mast{text-align:center;padding-block:1.6rem .4rem}
+.mast{position:relative;text-align:center;padding-block:1.6rem .4rem;padding-inline:3rem}
 .mast h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:2.6rem;line-height:1;margin:0;color:var(--gold);letter-spacing:.01em}
 .mast p{margin:.45rem 0 0;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-vault-dim)}
 
@@ -206,10 +206,59 @@ dialog.sheet::backdrop{background:rgba(5,9,30,.6)}
   background:var(--ink);color:var(--leaf);border-radius:12px;padding:.65rem .95rem;font-size:.88rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 @media (max-width:23.5rem){ .seg button{padding:.5rem .5rem} .pray span{display:none} .pray{flex:none;width:2.8rem} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+
+/* E-reader mode: pure black on white for e-ink screens. No colour, gradients, shadows, video or motion.
+   Colour coding becomes underline styles (gender), tone digits (Chinese) and accent numbers (Japanese). */
+html:root.eink{
+  --vault:#fff; --vault-deep:#fff; --gold:#000; --gold-ink:#000; --on-vault:#000; --on-vault-dim:#000;
+  --leaf:#fff; --leaf-2:#fff; --ink:#000; --ink-dim:#1a1a1a; --rule:#000;
+  --c-red:#000; --c-orange:#000; --c-green:#000; --c-blue:#000; --c-purple:#000; --c-gray:#000;
+  color-scheme:light }
+.eink *,.eink *::before,.eink *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.eink body{background:#fff!important}
+.eink .leaf{box-shadow:none;border-color:#000}
+.eink .bead[aria-pressed="true"] b{transform:none;box-shadow:none}
+.eink .strand::before{opacity:1}
+.eink .line.now::before{box-shadow:0 0 0 3px #fff,0 0 0 4.5px #000}
+.eink .lines::before{opacity:1}
+.eink #watch{display:none!important}
+.eink .txt,.eink .en,.eink .note p,.eink .sheet dd,.eink .after p{font-weight:500}
+.eink .en,.eink .leaf-head .heart{color:#000}
+.eink .w:hover,.eink .w:active{background:none}
+@media (hover:hover){ .eink .w:hover{outline:1px solid #000} }
+.eink .w:active{outline:1px solid #000}
+.eink .seg,.eink .rate,.eink .chip,.eink .tool,.eink .take{border-color:#000}
+.eink .toast{box-shadow:none;border:2px solid #fff;outline:1px solid #000}
+.eink dialog.sheet{border-top:2px solid #000}
+.eink dialog.sheet::backdrop{background:rgba(255,255,255,.7)}
+.eink .dock{border-top:2px solid #000}
+.eink .legend i{display:none}
+.eink .col .gm,.eink .col .gf,.eink .col .gn{text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+.eink .col .gf{text-decoration-style:dotted}
+.eink .col .gn{text-decoration-style:double}
+.eink #leaf.col.noread .hc::after,.eink .sheet.col.noread .hc::after{content:attr(data-t);font-family:var(--f-ui);font-size:.38em;font-weight:700;vertical-align:super;margin-left:.05em}
+.eink .col .w[data-a]::after{content:attr(data-a);font-family:var(--f-ui);font-size:.42em;font-weight:700;vertical-align:super;margin-left:.08em}
+.eink .legend.pitch span::before{font-weight:700;margin-right:.25em}
+.eink .legend.pitch .ph::before{content:"0"} .eink .legend.pitch .pa::before{content:"1"}
+.eink .legend.pitch .pn::before,.eink .legend.pitch .po::before,.eink .legend.pitch .pk::before{content:"n"}
+.eink .legend.tones span::before{font-weight:700;margin-right:.1em}
+.set{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--rule)}
+.set span{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.set b{font-size:1.05rem}
+.set small{font-family:var(--f-text);font-size:1rem;color:var(--ink-dim);line-height:1.35}
+.switch{flex:none;width:3.3rem;height:2rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--leaf);position:relative;padding:0}
+.switch::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--ink);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--ink)}
+.switch[aria-checked="true"]::after{transform:translateX(1.3rem);background:var(--leaf)}
+.gear{position:absolute;right:0;top:1.3rem;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid rgba(216,178,90,.55);background:transparent;color:var(--gold);display:grid;place-items:center}
+.eink .gear{border-color:#000}
+.eink .ask button.yes{color:#fff}
 </style>
+<script>try{if((JSON.parse(localStorage.getItem('paternoster.v1')||'{}')).eink)document.documentElement.classList.add('eink')}catch(e){}</script>
 
 <div class="wrap">
   <header class="mast">
+    <button type="button" class="gear" id="open-settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.4 7.4 0 0 1-2 1.2l-.3 2h-3.6l-.3-2a7.4 7.4 0 0 1-2-1.2l-1.9.7-1.8-3.1 1.6-1.2a7.6 7.6 0 0 1 0-2.4L3.4 9.9l1.8-3.1 1.9.7a7.4 7.4 0 0 1 2-1.2l.3-2h3.6l.3 2a7.4 7.4 0 0 1 2 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.6 7.6 0 0 1 0 2.4z"/></svg></button>
     <h1>Paternoster</h1>
     <p>The Lord’s Prayer, word by word</p>
   </header>
@@ -288,10 +337,13 @@ const PITCH = {
 };
 
 /* ---------- state ---------- */
-const S = {lang:'la', col:true, read:true, en:true, gram:false, veil:'open', rate:1, known:{}, pins:{}};
+const S = {lang:'la', col:true, read:true, en:true, gram:false, veil:'open', rate:1, known:{}, pins:{}, eink:false};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if (!LANGS.some(l => l.id === S.lang)) S.lang = LANGS[0].id;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const MOTION = () => S.eink ? 'auto' : 'smooth';
+function applyEink() { document.documentElement.classList.toggle('eink', !!S.eink); }
+applyEink();
 const revealed = {}, answered = {};
 const setOf = (o, id) => o[id] || (o[id] = new Set());
 const lang = () => LANGS.find(l => l.id === S.lang);
@@ -300,7 +352,7 @@ const surface = t => t.w != null ? t.w : t.s.map(s => s[0]).join('');
 /* ---------- rendering ---------- */
 function tokInner(L, t) {
   if (L.fam === 'lat') return esc(t.w);
-  if (L.fam === 'han') return t.s.map(s => `<ruby class="${L.tp}${s[2]}">${s[0]}<rt>${s[1]}</rt></ruby>`).join('');
+  if (L.fam === 'han') return t.s.map(s => `<ruby class="${L.tp}${s[2]}"><span class="hc" data-t="${s[2]}">${s[0]}</span><rt>${s[1]}</rt></ruby>`).join('');
   if (L.fam === 'tha') return `<ruby>${t.s.map(s => `<span class="x${s[2]}">${s[0]}</span>`).join('')}<rt>${t.s.map(s => `<span class="x${s[2]}">${s[1]}</span>`).join(' ')}</rt></ruby>`;
   return t.s.map(s => s[1] ? `<ruby>${s[0]}<rt>${s[1]}</rt></ruby>` : s[0]).join('');
 }
@@ -314,7 +366,7 @@ function tokHTML(L, t, li, ti, inert) {
   const sp = (L.fam === 'lat' && ti > 0 && !t.j) ? ' ' : '';
   return inert
     ? `${sp}<span class="w${tokClass(L, t)}">${tokInner(L, t)}</span>`
-    : `${sp}<button type="button" class="w${tokClass(L, t)}" data-act="word" data-t="${ti}">${tokInner(L, t)}</button>`;
+    : `${sp}<button type="button" class="w${tokClass(L, t)}" data-act="word" data-t="${ti}"${L.fam === 'jpn' && t.c ? ` data-a="${t.a}"` : ''}>${tokInner(L, t)}</button>`;
 }
 function lineTokens(L, ln, li, inert) { return ln.tok.map((t, ti) => tokHTML(L, t, li, ti, inert)).join(''); }
 function hintHTML(L, ln) {
@@ -360,6 +412,7 @@ function renderSwitches() {
   const items = [['col', L.col], L.read ? ['read', L.read] : null, ['en', 'English'], ['gram', 'Grammar notes']].filter(Boolean);
   $('#switches').innerHTML = items.map(([k, label]) => `<button type="button" class="chip" data-sw="${k}" aria-pressed="${!!S[k]}">${label}</button>`).join('');
   $('#legend').innerHTML = S.col ? L.legend.map(([c, label]) => `<span class="${c}"><i></i>${label}</span>`).join('') : '';
+  $('#legend').className = 'legend' + (L.fam === 'jpn' ? ' pitch' : L.fam === 'han' ? ' tones' : '');
   const leaf = $('#leaf');
   leaf.classList.toggle('col', !!S.col); leaf.classList.toggle('read', !!S.read && !!L.read);
   leaf.classList.toggle('noread', !S.read); leaf.classList.toggle('noen', !S.en); leaf.classList.toggle('nogram', !S.gram);
@@ -373,7 +426,8 @@ function renderHead() {
 let watchOpen = false;
 function renderWatch() {
   const L = lang(), vids = L.videos || [], box = $('#watch');
-  box.hidden = !vids.length; if (!vids.length) return;
+  box.hidden = !vids.length || !!S.eink;
+  if (!vids.length || S.eink) { watchOpen = false; $('#player').innerHTML = ''; delete $('#player').dataset.v; return; }
   let k = (S.take && S.take[L.id]) || 0; if (k >= vids.length) k = 0;
   const v = vids[k];
   $('#watch-sub').textContent = `${L.en} · ${vids.length} recording${vids.length > 1 ? 's' : ''}`;
@@ -461,7 +515,7 @@ function prayAll() {
   const L = lang(); let i = 0; praying = true; renderDock();
   const step = () => {
     if (!praying || i >= L.lines.length) { praying = false; markNow(null); renderDock(); return; }
-    const li = markNow(i); if (li) li.scrollIntoView({block:'center', behavior:'smooth'});
+    const li = markNow(i); if (li) li.scrollIntoView({block:'center', behavior:MOTION()});
     say(L.lines[i].say, L, S.rate, ok => { if (!ok) { praying = false; markNow(null); renderDock(); return; } i++; setTimeout(step, 420); });
   };
   step();
@@ -525,7 +579,7 @@ document.querySelector('.seg').addEventListener('click', e => {
   const b = e.target.closest('[data-veil]'); if (!b) return;
   S.veil = b.dataset.veil; Object.keys(revealed).forEach(k => revealed[k].clear()); Object.keys(answered).forEach(k => answered[k].clear());
   save(); renderLines(); renderDock();
-  if (S.veil !== 'open') $('#lines').scrollIntoView({block:'start', behavior:'smooth'});
+  if (S.veil !== 'open') $('#lines').scrollIntoView({block:'start', behavior:MOTION()});
 });
 $('#rate').addEventListener('click', () => { S.rate = S.rate === 1 ? 0.85 : S.rate === 0.85 ? 0.7 : 1; save(); renderDock(); });
 $('#pray').addEventListener('click', prayAll);
@@ -545,10 +599,22 @@ sheet.addEventListener('click', e => {
   const g = e.target.closest('[data-goto]');
   if (g) {
     S.gram = true; save(); renderSwitches(); sheet.close();
-    const li = $('#line-' + g.dataset.goto); if (li) li.scrollIntoView({block:'center', behavior:'smooth'});
+    const li = $('#line-' + g.dataset.goto); if (li) li.scrollIntoView({block:'center', behavior:MOTION()});
   }
 });
 sheet.addEventListener('close', hush);
+function openSettings() {
+  openSheet(`<h3>Settings</h3><p class="sub">Saved on this device.</p>
+    <div class="set"><span><b>E-reader mode</b><small>Black and white for e-ink screens. No colours, videos or animations. Colour coding becomes underlines for gender, tone numbers for Chinese (with readings off) and accent numbers for Japanese.</small></span>
+    <button type="button" class="switch" role="switch" data-set="eink" aria-checked="${!!S.eink}" aria-label="E-reader mode"></button></div>`, true);
+}
+$('#open-settings').addEventListener('click', openSettings);
+sheet.addEventListener('click', e => {
+  const b = e.target.closest('[data-set]'); if (!b) return;
+  const k = b.dataset.set; S[k] = !S[k]; save();
+  if (k === 'eink') { stopAll(); applyEink(); renderAll(); }
+  b.setAttribute('aria-checked', !!S[k]);
+});
 renderAll();
 </script>
 </body></html>
