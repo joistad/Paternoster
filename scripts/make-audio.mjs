@@ -29,7 +29,7 @@ const opt = n => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null
 // Italian voice with Italian rules, which is how the church pronounces Latin (caelis = ché-lis).
 const LANG = {
   la:  { label: 'Latin', queries: [{ language: 'it' }], code: 'it',
-         locales: ['it-IT'], accents: ['standard', 'italian', 'neutral', 'roman', 'central'], avoid: /swiss|sicil|napol|neapol|sardin/i,
+         locales: ['it-IT'], accents: ['standard', 'italian', 'neutral', 'roman', 'central'], avoid: /swiss|sicil|napol|neapol|sardin|romanesco|roman dialect|milanese|venet|tuscan|toscan/i,
          models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
   fr:  { label: 'French', queries: [{ language: 'fr' }], code: 'fr',
          locales: ['fr-FR'], accents: ['parisian', 'standard', 'france', 'neutral', 'metropolitan'], avoid: /canad|québ|quebec|belg|swiss|afric|caribb|marseill|southern/i,
@@ -50,7 +50,7 @@ const LANG = {
          locales: ['de-DE'], accents: ['standard', 'hochdeutsch', 'german', 'neutral', 'high german'], avoid: /austria|swiss|schweiz|bavar|bayer|saxon|sächs|berlin|kölsch|cologne/i,
          models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
   it:  { label: 'Italian', queries: [{ language: 'it' }], code: 'it',
-         locales: ['it-IT'], accents: ['standard', 'italian', 'neutral', 'roman', 'central', 'northern'], avoid: /swiss|sicil|napol|neapol|sardin/i,
+         locales: ['it-IT'], accents: ['standard', 'italian', 'neutral'], avoid: /swiss|sicil|napol|neapol|sardin|romanesco|roman dialect|milanese|venet|tuscan|toscan/i,
          models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
   pt:  { label: 'Portuguese (Brazil)', queries: [{ language: 'pt' }], code: 'pt',
          locales: ['pt-BR'], accents: ['brazil', 'brasil', 'paulista', 'são paulo', 'sao paulo', 'carioca', 'rio'], avoid: /portugal|european|lisbo|angol|mozamb|cabo verde/i,
@@ -71,7 +71,7 @@ const LANG = {
          locales: ['ja-JP'], accents: ['standard', 'tokyo', 'japanese', 'neutral', 'hyojungo'], avoid: /kansai|osaka|kyoto|hakata|tohoku/i,
          models: ['eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'] },
 };
-const NOT_FOR_PRAYER = /child|kid|cartoon|anime|asmr|whisper|character|villain|monster|robot|seduct|sexy|flirt|meme|game|trailer|announcer|hype|energetic|sales|advert|shout|crazy|angry|scary|horror|suspense|cinematic|dramatic|guttural|raspy|gravel|modulated|epic|intense|thrill|villain/i;
+const NOT_FOR_PRAYER = /child|kid|cartoon|anime|asmr|whisper|character|villain|monster|robot|seduct|sexy|flirt|meme|game|trailer|announcer|hype|energetic|sales|advert|shout|crazy|angry|scary|horror|suspense|cinematic|dramatic|urgent|hasty|rapid|fast-paced|guttural|raspy|gravel|modulated|epic|intense|thrill|villain/i;
 const CALM = /narrat|audiobook|educat|inform|meditat|calm|soft|warm|gentle|spiritual|relax|clear|sooth|documentary|reading|mature|deep|serene|peaceful|wise/i;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));

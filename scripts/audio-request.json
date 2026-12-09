@@ -1,7 +1,7 @@
 {
-  "langs": "en,de,it,pt,ko,ru,hi,ar",
-  "redo": false,
+  "langs": "it,pt,ru",
+  "redo": true,
   "repick": false,
-  "check": "en,de,it,pt,ko,ru,hi,ar",
-  "note": "Run 6: eight new languages"
+  "check": "it,pt,ru",
+  "note": "Run 7: calmer standard voices for Italian, Portuguese, Russian"
 }

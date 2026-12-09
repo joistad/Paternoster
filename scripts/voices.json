@@ -83,23 +83,21 @@
   },
   "it": {
     "lang": "it",
-    "voice_id": "f8NAZK1ciwrVujah7clz",
-    "public_owner_id": "2e171b7c0d34b61fa3172f3d0a75864c8a1385d52f70a07adec75ed49e106ddf",
-    "name": "Valerio – Warm Italian Storyteller",
-    "about": "Valerio – Warm Italian Storyteller · male · middle_aged · lang it · it-IT · romanesco · narrative_story · deep",
-    "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/7ad7729815294b27be4d570a9174d33e/voices/f8NAZK1ciwrVujah7clz/6e716c17-c86d-4664-83a7-3813b4dfab6c.mp3",
-    "model": "eleven_v4",
-    "made": "2026-12-09"
+    "voice_id": "HuK8QKF35exsCh2e7fLT",
+    "public_owner_id": "d0bc74494e98081c4e15ba13dc421de4c9112aa6b7715616e49e2abad7b7a8b6",
+    "name": "Carmelo La Rosa - Deep and Balanced",
+    "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · lang it · it-IT · standard · informative_educational · classy",
+    "preview": "",
+    "chosen": "by hand: calmer, standard accent"
   },
   "pt": {
     "lang": "pt",
-    "voice_id": "6pQlwCgfwffNdI3jjzM6",
-    "public_owner_id": "664087a39b1ad9a5f663b823fdb0724ffed710be6de9ee4f956022a6b0587c58",
-    "name": "Fernando Borges - Urgent and Encouraging",
-    "about": "Fernando Borges - Urgent and Encouraging · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · classy",
-    "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/VZSRBVbFX3cquLXCUXO6KMpsJLg2/voices/6pQlwCgfwffNdI3jjzM6/a82e910d-b21d-469d-a2e2-fd0d4d836d40.mp3",
-    "model": "eleven_v4",
-    "made": "2026-12-09"
+    "voice_id": "TY3h8ANhQUsJaa0Bga5F",
+    "public_owner_id": "4a1e1e70443389dbbe011369dd2b5fa512154fed6d8299139adf74fdd140b216",
+    "name": "Cassio Cruz - Confident and Direct",
+    "about": "Cassio Cruz - Confident and Direct · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · formal",
+    "preview": "",
+    "chosen": "by hand: calmer, standard accent"
   },
   "ko": {
     "lang": "ko",
@@ -113,13 +111,12 @@
   },
   "ru": {
     "lang": "ru",
-    "voice_id": "zWSsRd3J6WyZFl12aGMB",
-    "public_owner_id": "d792c230feff3ba49e95ba1aac15edd75580e2d43a9d7130eabfd2a64e754e0b",
-    "name": "Alan - Soft, Hasty and Warm",
-    "about": "Alan - Soft, Hasty and Warm · male · middle_aged · lang ru · ru-RU · saint petersburg · informative_educational · classy",
-    "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/qG9rOBCpLyPg2xSlVKNtDz3yUDQ2/voices/zWSsRd3J6WyZFl12aGMB/yDoTZXdpirzFPgMCe0YQ.mp3",
-    "model": "eleven_v4",
-    "made": "2026-12-09"
+    "voice_id": "sRk0zCqhS2Cmv0bzx5wA",
+    "public_owner_id": "2ec1f8a4c186801c0a81d88a146f2f9703995890aec6ab8126e46be04f166ff1",
+    "name": "Felix - Calm, Clear and Friendly",
+    "about": "Felix - Calm, Clear and Friendly · male · middle_aged · lang ru · ru-RU · standard · informative_educational · calm",
+    "preview": "",
+    "chosen": "by hand: calmer, standard accent"
   },
   "hi": {
     "lang": "hi",
