@@ -1,136 +1,9 @@
 {
-  "date": "2026-12-09T21:56:16.384Z",
+  "date": "2026-12-09T22:02:11.262Z",
   "report": [
-    {
-      "id": "en",
-      "alternatives": [
-        {
-          "name": "Alistair - Clear, Neutral and Informative",
-          "id": "l30f87tf05uxyknGdDw6",
-          "owner": "655db62473dfb65f630c66cab2df71a87da6f912f5ac05ca869b852e1b7f9489",
-          "about": "Alistair - Clear, Neutral and Informative · male · middle_aged · lang en · en-GB · british · informative_educational · neutral",
-          "picked": true
-        },
-        {
-          "name": "Anaya -  Well-Spoken & Friendly",
-          "id": "3vbrfmIQGJrswxh7ife4",
-          "owner": "ea6f9677207391e75ae0208c940d775b9b1107ce2ca9320ce5c920f334c47800",
-          "about": "Anaya -  Well-Spoken & Friendly · female · young · lang en · en-GB · british · informative_educational · professional",
-          "picked": false
-        },
-        {
-          "name": "Cedric M – Engaging Documentary Narrator",
-          "id": "VvVVKaa2nHZpbZdtSRSX",
-          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-          "about": "Cedric M – Engaging Documentary Narrator · male · young · lang en · en-GB · british · informative_educational · confident",
-          "picked": false
-        },
-        {
-          "name": "Alex Bennett",
-          "id": "tw43HEeA0n5kOjSqCFT9",
-          "owner": "9f82ae3c3a0a7b16d521107c2acc17df2f7d6c820fa5dec511c73a5d8cc866ff",
-          "about": "Alex Bennett · male · middle_aged · lang en · en-GB · british · informative_educational · calm",
-          "picked": false
-        }
-      ]
-    },
-    {
-      "id": "en",
-      "ok": true,
-      "made": 64,
-      "kept": 0,
-      "voice": {
-        "lang": "en",
-        "voice_id": "l30f87tf05uxyknGdDw6",
-        "public_owner_id": "655db62473dfb65f630c66cab2df71a87da6f912f5ac05ca869b852e1b7f9489",
-        "name": "Alistair - Clear, Neutral and Informative",
-        "about": "Alistair - Clear, Neutral and Informative · male · middle_aged · lang en · en-GB · british · informative_educational · neutral",
-        "preview": "https://api.us.elevenlabs.io/v1/voices/l30f87tf05uxyknGdDw6/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoib3ZtTWtaVkM0YWh3NFZad1Y4Q1kwa0U0TlNoMiIsImZpbGVuYW1lIjoidUVVOFR6NThuWmdXQmd6bkVmUlQubXAzIiwidGltZXN0YW1wIjoxNzk2ODUwMDAwMDAwMDAwfQ%3D%3D",
-        "model": "eleven_v4",
-        "made": "2026-12-09"
-      },
-      "lineClips": [
-        "en/a03d266ec84d.mp3",
-        "en/6f4b4bd79d1f.mp3",
-        "en/74f2c19655b2.mp3",
-        "en/11600176b2bb.mp3",
-        "en/0edb0e35e1a8.mp3",
-        "en/0d9bfd11af98.mp3",
-        "en/66b36b14e7b0.mp3",
-        "en/85c2ea0d3398.mp3",
-        "en/251ae9e67f57.mp3"
-      ]
-    },
-    {
-      "id": "de",
-      "alternatives": [
-        {
-          "name": "Helmut - Clear and Confident",
-          "id": "Cqbq4nsuUe1we6J45miU",
-          "owner": "2cf3785cce84abdefb1ef5e0d850a14e8566318dcfc9240163df12ad681955ae",
-          "about": "Helmut - Clear and Confident · male · middle_aged · lang de · de-DE · standard · informative_educational · professional",
-          "picked": true
-        },
-        {
-          "name": "Carla Blum - Confident and Informative",
-          "id": "rKiu7lQ4c5P3az3745s3",
-          "owner": "ced8ccff973f18ec079968f443f29d5c1f88fdc8a8e2a8f0a30df8c6cb465b36",
-          "about": "Carla Blum - Confident and Informative · female · middle_aged · lang de · de-DE · standard · informative_educational · confident",
-          "picked": false
-        },
-        {
-          "name": "Moritz Wegner - Museums, City Tours & Guiding Apps",
-          "id": "PhufIH7nYh2Up1uej6aY",
-          "owner": "84170eba2e50e0df575fca41c02e69d51200016cc292e0f433bb2b37cea28126",
-          "about": "Moritz Wegner - Museums, City Tours & Guiding Apps · male · middle_aged · lang de · de-DE · standard · informative_educational · formal",
-          "picked": false
-        },
-        {
-          "name": "Peter Hartlapp – Tiefe Podcaststimme",
-          "id": "AMJfLTmTy3vPtjSvrGqZ",
-          "owner": "ed9cd6c58a31d54142b39296801b7fe3eae03841de2ed02ac8ac85dbed6bb983",
-          "about": "Peter Hartlapp – Tiefe Podcaststimme · male · young · lang de · de-DE · standard · informative_educational · professional",
-          "picked": false
-        }
-      ]
-    },
-    {
-      "id": "de",
-      "ok": true,
-      "made": 71,
-      "kept": 0,
-      "voice": {
-        "lang": "de",
-        "voice_id": "Cqbq4nsuUe1we6J45miU",
-        "public_owner_id": "2cf3785cce84abdefb1ef5e0d850a14e8566318dcfc9240163df12ad681955ae",
-        "name": "Helmut - Clear and Confident",
-        "about": "Helmut - Clear and Confident · male · middle_aged · lang de · de-DE · standard · informative_educational · professional",
-        "preview": "https://api.us.elevenlabs.io/v1/voices/Cqbq4nsuUe1we6J45miU/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJhODYyNzkzOGI2MDM0NGNhYTZmYjgxY2U1NGE0YTA1ZCIsImZpbGVuYW1lIjoicHB1QXZNY2g4Zk1zckxTeHNqTlIubXAzIiwidGltZXN0YW1wIjoxNzk2ODUwMDAwMDAwMDAwfQ%3D%3D",
-        "model": "eleven_v4",
-        "made": "2026-12-09"
-      },
-      "lineClips": [
-        "de/02229dacdc16.mp3",
-        "de/b21f133a95ae.mp3",
-        "de/30ab88ebd7f1.mp3",
-        "de/5690969604d7.mp3",
-        "de/d78f3d162bff.mp3",
-        "de/a29671546377.mp3",
-        "de/86a9fa7edfff.mp3",
-        "de/d7aae74cc5b0.mp3",
-        "de/251ae9e67f57.mp3"
-      ]
-    },
     {
       "id": "it",
       "alternatives": [
-        {
-          "name": "Valerio – Warm Italian Storyteller",
-          "id": "f8NAZK1ciwrVujah7clz",
-          "owner": "2e171b7c0d34b61fa3172f3d0a75864c8a1385d52f70a07adec75ed49e106ddf",
-          "about": "Valerio – Warm Italian Storyteller · male · middle_aged · lang it · it-IT · romanesco · narrative_story · deep",
-          "picked": true
-        },
         {
           "name": "Fabi - Involving, Rich and Controlled",
           "id": "Ha21jUwaMwdgQvqNslSM",
@@ -143,13 +16,20 @@
           "id": "HuK8QKF35exsCh2e7fLT",
           "owner": "d0bc74494e98081c4e15ba13dc421de4c9112aa6b7715616e49e2abad7b7a8b6",
           "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · lang it · it-IT · standard · informative_educational · classy",
-          "picked": false
+          "picked": true
         },
         {
           "name": "Chiara - Soft, Silky and Inviting",
           "id": "Dzlw1nIlAqiOOW6J7qo1",
           "owner": "6e409d2173d2b6167e28254070153cf9c6898ab33ebd92599a97ae13b9539b83",
           "about": "Chiara - Soft, Silky and Inviting · female · young · lang it · it-IT · standard · narrative_story · cute",
+          "picked": false
+        },
+        {
+          "name": "Gioele Mediterraneo - Warm and Clear",
+          "id": "Yb9rQITgCX1VdXgAkbjM",
+          "owner": "0074d97c0c4d9c98f8b819de99fe85d7fb207181dc080974eb4ae93a61151e20",
+          "about": "Gioele Mediterraneo - Warm and Clear · male · young · lang it · it-IT · standard · informative_educational · calm",
           "picked": false
         }
       ]
@@ -161,11 +41,12 @@
       "kept": 0,
       "voice": {
         "lang": "it",
-        "voice_id": "f8NAZK1ciwrVujah7clz",
-        "public_owner_id": "2e171b7c0d34b61fa3172f3d0a75864c8a1385d52f70a07adec75ed49e106ddf",
-        "name": "Valerio – Warm Italian Storyteller",
-        "about": "Valerio – Warm Italian Storyteller · male · middle_aged · lang it · it-IT · romanesco · narrative_story · deep",
-        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/7ad7729815294b27be4d570a9174d33e/voices/f8NAZK1ciwrVujah7clz/6e716c17-c86d-4664-83a7-3813b4dfab6c.mp3",
+        "voice_id": "HuK8QKF35exsCh2e7fLT",
+        "public_owner_id": "d0bc74494e98081c4e15ba13dc421de4c9112aa6b7715616e49e2abad7b7a8b6",
+        "name": "Carmelo La Rosa - Deep and Balanced",
+        "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · lang it · it-IT · standard · informative_educational · classy",
+        "preview": "",
+        "chosen": "by hand: calmer, standard accent",
         "model": "eleven_v4",
         "made": "2026-12-09"
       },
@@ -185,18 +66,11 @@
       "id": "pt",
       "alternatives": [
         {
-          "name": "Fernando Borges - Urgent and Encouraging",
-          "id": "6pQlwCgfwffNdI3jjzM6",
-          "owner": "664087a39b1ad9a5f663b823fdb0724ffed710be6de9ee4f956022a6b0587c58",
-          "about": "Fernando Borges - Urgent and Encouraging · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · classy",
-          "picked": true
-        },
-        {
           "name": "Cassio Cruz - Confident and Direct",
           "id": "TY3h8ANhQUsJaa0Bga5F",
           "owner": "4a1e1e70443389dbbe011369dd2b5fa512154fed6d8299139adf74fdd140b216",
           "about": "Cassio Cruz - Confident and Direct · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · formal",
-          "picked": false
+          "picked": true
         },
         {
           "name": "Beto - Native Brazilian Specialist (PT-BR)",
@@ -211,6 +85,13 @@
           "owner": "cafe304c4de57306f4e3fdbca4b97afb21be387b77b5d6f8bfc9760db3289934",
           "about": "Paulo - Expressive and Confident · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · formal",
           "picked": false
+        },
+        {
+          "name": "Campanholi - Expressive and Friendly",
+          "id": "AaeZyyi87RCxtFnHPS3e",
+          "owner": "481e049fb3789f6e1f9916099ea6d880e1edf7a872923f89cac04ba1142be06a",
+          "about": "Campanholi - Expressive and Friendly · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · professional",
+          "picked": false
         }
       ]
     },
@@ -221,11 +102,12 @@
       "kept": 0,
       "voice": {
         "lang": "pt",
-        "voice_id": "6pQlwCgfwffNdI3jjzM6",
-        "public_owner_id": "664087a39b1ad9a5f663b823fdb0724ffed710be6de9ee4f956022a6b0587c58",
-        "name": "Fernando Borges - Urgent and Encouraging",
-        "about": "Fernando Borges - Urgent and Encouraging · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · classy",
-        "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/VZSRBVbFX3cquLXCUXO6KMpsJLg2/voices/6pQlwCgfwffNdI3jjzM6/a82e910d-b21d-469d-a2e2-fd0d4d836d40.mp3",
+        "voice_id": "TY3h8ANhQUsJaa0Bga5F",
+        "public_owner_id": "4a1e1e70443389dbbe011369dd2b5fa512154fed6d8299139adf74fdd140b216",
+        "name": "Cassio Cruz - Confident and Direct",
+        "about": "Cassio Cruz - Confident and Direct · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · formal",
+        "preview": "",
+        "chosen": "by hand: calmer, standard accent",
         "model": "eleven_v4",
         "made": "2026-12-09"
       },
@@ -242,81 +124,14 @@
       ]
     },
     {
-      "id": "ko",
-      "alternatives": [
-        {
-          "name": "Sola - Warm, Clear and Rich",
-          "id": "KlstlYt9VVf3zgie2Oht",
-          "owner": "98b0a9a9ec7363c02603024a30a594046055d61684f436bd3c4a89cf305829d5",
-          "about": "Sola - Warm, Clear and Rich · female · young · lang ko · ko-KR · seoul · informative_educational · professional",
-          "picked": true
-        },
-        {
-          "name": "Jini - Warm & Intelligent Korean Female",
-          "id": "0oqpliV6dVSr9XomngOW",
-          "owner": "97504c820ad9b5b352d4b9a781d7837f0d7e2cb21587982c8fc33c6f0d75cb8c",
-          "about": "Jini - Warm & Intelligent Korean Female · female · middle_aged · lang ko · ko-KR · standard · informative_educational · professional",
-          "picked": false
-        },
-        {
-          "name": "Salang - Calm, Clear and Warm",
-          "id": "mYk0rAapHek2oTw18z8x",
-          "owner": "20a0f516a73bae35c54ba40771d5d7500fd3d9aff1e1811a9f3da383c78a2bd9",
-          "about": "Salang - Calm, Clear and Warm · female · young · lang ko · ko-KR · seoul · informative_educational · calm",
-          "picked": false
-        },
-        {
-          "name": "Amytah - Friendly, Clear and Hollow",
-          "id": "fAgkbajYljImBTPFR28u",
-          "owner": "02e22064f2a698e6aa6a77a47267bc816a3ce485cd40f46ef669d62f72bb206f",
-          "about": "Amytah - Friendly, Clear and Hollow · female · middle_aged · lang ko · ko-KR · seoul · informative_educational · casual",
-          "picked": false
-        }
-      ]
-    },
-    {
-      "id": "ko",
-      "ok": true,
-      "made": 64,
-      "kept": 0,
-      "voice": {
-        "lang": "ko",
-        "voice_id": "KlstlYt9VVf3zgie2Oht",
-        "public_owner_id": "98b0a9a9ec7363c02603024a30a594046055d61684f436bd3c4a89cf305829d5",
-        "name": "Sola - Warm, Clear and Rich",
-        "about": "Sola - Warm, Clear and Rich · female · young · lang ko · ko-KR · seoul · informative_educational · professional",
-        "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/D5AP0s8vPrVWmRszCNpkn87AduE3/voices/KlstlYt9VVf3zgie2Oht/8KHJLJ2nRVY3BnfXm09h.mp3",
-        "model": "eleven_v4",
-        "made": "2026-12-09"
-      },
-      "lineClips": [
-        "ko/11176b69111e.mp3",
-        "ko/10dccd715de2.mp3",
-        "ko/6e0fee5fc6da.mp3",
-        "ko/1c928f513b20.mp3",
-        "ko/100439b48601.mp3",
-        "ko/cecd0774d36b.mp3",
-        "ko/d5711ee274e0.mp3",
-        "ko/732b0e8f9f43.mp3",
-        "ko/8e5e287eb16f.mp3"
-      ]
-    },
-    {
       "id": "ru",
       "alternatives": [
-        {
-          "name": "Alan - Soft, Hasty and Warm",
-          "id": "zWSsRd3J6WyZFl12aGMB",
-          "owner": "d792c230feff3ba49e95ba1aac15edd75580e2d43a9d7130eabfd2a64e754e0b",
-          "about": "Alan - Soft, Hasty and Warm · male · middle_aged · lang ru · ru-RU · saint petersburg · informative_educational · classy",
-          "picked": true
-        },
         {
           "name": "Felix - Calm, Clear and Friendly",
           "id": "sRk0zCqhS2Cmv0bzx5wA",
           "owner": "2ec1f8a4c186801c0a81d88a146f2f9703995890aec6ab8126e46be04f166ff1",
           "about": "Felix - Calm, Clear and Friendly · male · middle_aged · lang ru · ru-RU · standard · informative_educational · calm",
-          "picked": false
+          "picked": true
         },
         {
           "name": "Alex - Confident, Clear and Reassuring",
@@ -331,6 +146,13 @@
           "owner": "3926e925adae4799b201af2534fad85e8d183618dcbcb27abf8aefaec2f75d00",
           "about": "Artem - Friendly & Professional · male · young · lang ru · ru-RU · standard · informative_educational · crisp",
           "picked": false
+        },
+        {
+          "name": "Max - Clear, Engaging and Professional",
+          "id": "2OdNfs9Z4GCMvoFiCavC",
+          "owner": "7977dbfcf98cc827f8751e8f66496b09ca833de4e2670c4a808c17bef8e1db9a",
+          "about": "Max - Clear, Engaging and Professional · male · middle_aged · lang ru · ru-RU · standard · informative_educational · professional",
+          "picked": false
         }
       ]
     },
@@ -341,11 +163,12 @@
       "kept": 0,
       "voice": {
         "lang": "ru",
-        "voice_id": "zWSsRd3J6WyZFl12aGMB",
-        "public_owner_id": "d792c230feff3ba49e95ba1aac15edd75580e2d43a9d7130eabfd2a64e754e0b",
-        "name": "Alan - Soft, Hasty and Warm",
-        "about": "Alan - Soft, Hasty and Warm · male · middle_aged · lang ru · ru-RU · saint petersburg · informative_educational · classy",
-        "preview": "https://storage.googleapis.com/eleven-public-prod/database/user/qG9rOBCpLyPg2xSlVKNtDz3yUDQ2/voices/zWSsRd3J6WyZFl12aGMB/yDoTZXdpirzFPgMCe0YQ.mp3",
+        "voice_id": "sRk0zCqhS2Cmv0bzx5wA",
+        "public_owner_id": "2ec1f8a4c186801c0a81d88a146f2f9703995890aec6ab8126e46be04f166ff1",
+        "name": "Felix - Calm, Clear and Friendly",
+        "about": "Felix - Calm, Clear and Friendly · male · middle_aged · lang ru · ru-RU · standard · informative_educational · calm",
+        "preview": "",
+        "chosen": "by hand: calmer, standard accent",
         "model": "eleven_v4",
         "made": "2026-12-09"
       },
@@ -359,126 +182,6 @@
         "ru/9cd991ea0528.mp3",
         "ru/83a9a5e34832.mp3",
         "ru/6a1ae57256b1.mp3"
-      ]
-    },
-    {
-      "id": "hi",
-      "alternatives": [
-        {
-          "name": "Amrut Deshmukh - Educational Hindi Voice",
-          "id": "LHJy3mhZWsvhUjy0zUM1",
-          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-          "about": "Amrut Deshmukh - Educational Hindi Voice · male · middle_aged · lang hi · hi-IN · standard · informative_educational · professional",
-          "picked": true
-        },
-        {
-          "name": "Devi - Encouraging and Motivating",
-          "id": "MF4J4IDTRo0AxOO4dpFR",
-          "owner": "f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51",
-          "about": "Devi - Encouraging and Motivating · female · young · lang hi · hi-IN · standard · informative_educational · professional",
-          "picked": false
-        },
-        {
-          "name": "Ananya - Deep, Calm and Steady",
-          "id": "fG9s0SXJb213f4UxVHyG",
-          "owner": "b6ba0bd54e4e5cd10efbcfb4d9ce36c5329ce84c288c1b89aaba4f2eecc48c6c",
-          "about": "Ananya - Deep, Calm and Steady · female · young · lang hi · hi-IN · standard · informative_educational · calm",
-          "picked": false
-        },
-        {
-          "name": "Anika - Polished Engaging & Helpful",
-          "id": "FiIgWdzVKAalJyAgg8Pg",
-          "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-          "about": "Anika - Polished Engaging & Helpful · female · young · lang hi · hi-IN · standard · informative_educational · upbeat",
-          "picked": false
-        }
-      ]
-    },
-    {
-      "id": "hi",
-      "ok": true,
-      "made": 84,
-      "kept": 0,
-      "voice": {
-        "lang": "hi",
-        "voice_id": "LHJy3mhZWsvhUjy0zUM1",
-        "public_owner_id": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
-        "name": "Amrut Deshmukh - Educational Hindi Voice",
-        "about": "Amrut Deshmukh - Educational Hindi Voice · male · middle_aged · lang hi · hi-IN · standard · informative_educational · professional",
-        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/LHJy3mhZWsvhUjy0zUM1/WFLyTtbPFsIiyKu9DVPY.mp3",
-        "model": "eleven_v4",
-        "made": "2026-12-09"
-      },
-      "lineClips": [
-        "hi/ba70c07c5b9b.mp3",
-        "hi/221d8433834f.mp3",
-        "hi/6aa2f3981ad7.mp3",
-        "hi/b93424022574.mp3",
-        "hi/29da96ffadff.mp3",
-        "hi/7a92173f10ef.mp3",
-        "hi/47a1b038029c.mp3",
-        "hi/9f7b46d0dc7f.mp3",
-        "hi/45951d614e1c.mp3"
-      ]
-    },
-    {
-      "id": "ar",
-      "alternatives": [
-        {
-          "name": "Chaouki - Deep, Clear and Engaging",
-          "id": "G1HOkzin3NMwRHSq60UI",
-          "owner": "9e62cc6ba57045dcdffe0ca6a132e08a915bd9618cf612c5fb4dc8cd043504f1",
-          "about": "Chaouki - Deep, Clear and Engaging · male · middle_aged · lang ar · ar-SA · modern standard · informative_educational · confident",
-          "picked": true
-        },
-        {
-          "name": "Sara - Friendly, Professional and Clear",
-          "id": "gMB389pj77Qe5nErWNjd",
-          "owner": "0f88c3e95f5c0d7e60f3632395d18e4549ad7e7a5196a7d230629f7a0ecd1277",
-          "about": "Sara - Friendly, Professional and Clear · female · middle_aged · lang ar · ar-SA · modern standard · informative_educational · calm",
-          "picked": false
-        },
-        {
-          "name": "Asmaa - Calm, Encouraging and Clear",
-          "id": "qi4PkV9c01kb869Vh7Su",
-          "owner": "141d6e7579e68a4d9b7cb297a7b6b268cca9926bd49e35e26d6420fdeddf827f",
-          "about": "Asmaa - Calm, Encouraging and Clear · female · middle_aged · lang ar · ar-SA · modern standard · informative_educational · neutral",
-          "picked": false
-        },
-        {
-          "name": "Hanafi",
-          "id": "DWMVT5WflKt0P8OPpIrY",
-          "owner": "abc10adfd57a3db56be03ef83419bdeba1ec7001b6b14a3b2f1dccb906ac6344",
-          "about": "Hanafi · male · young · lang ar · ar-EG · egyptian · informative_educational · professional",
-          "picked": false
-        }
-      ]
-    },
-    {
-      "id": "ar",
-      "ok": true,
-      "made": 78,
-      "kept": 0,
-      "voice": {
-        "lang": "ar",
-        "voice_id": "G1HOkzin3NMwRHSq60UI",
-        "public_owner_id": "9e62cc6ba57045dcdffe0ca6a132e08a915bd9618cf612c5fb4dc8cd043504f1",
-        "name": "Chaouki - Deep, Clear and Engaging",
-        "about": "Chaouki - Deep, Clear and Engaging · male · middle_aged · lang ar · ar-SA · modern standard · informative_educational · confident",
-        "preview": "https://api.us.elevenlabs.io/v1/voices/G1HOkzin3NMwRHSq60UI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJkZDUxYzYyYzNkNDc0MDdmOGU3YjhkZjQxNTVlNWI3NyIsImZpbGVuYW1lIjoiRkNwTE9LWEt6ZFY5eFpqcUxvYVcubXAzIiwidGltZXN0YW1wIjoxNzk2ODUwMDAwMDAwMDAwfQ%3D%3D",
-        "model": "eleven_v4",
-        "made": "2026-12-09"
-      },
-      "lineClips": [
-        "ar/6e77066a26f6.mp3",
-        "ar/d23b9719012e.mp3",
-        "ar/fa512156172d.mp3",
-        "ar/f27c8d731c67.mp3",
-        "ar/6f49271d80dc.mp3",
-        "ar/268bec568427.mp3",
-        "ar/4edbb85e6c71.mp3",
-        "ar/400c84a73cb9.mp3",
-        "ar/3fe5eae927c0.mp3"
       ]
     }
   ]

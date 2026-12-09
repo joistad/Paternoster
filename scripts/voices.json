@@ -88,7 +88,9 @@
     "name": "Carmelo La Rosa - Deep and Balanced",
     "about": "Carmelo La Rosa - Deep and Balanced · male · middle_aged · lang it · it-IT · standard · informative_educational · classy",
     "preview": "",
-    "chosen": "by hand: calmer, standard accent"
+    "chosen": "by hand: calmer, standard accent",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
   },
   "pt": {
     "lang": "pt",
@@ -97,7 +99,9 @@
     "name": "Cassio Cruz - Confident and Direct",
     "about": "Cassio Cruz - Confident and Direct · male · middle_aged · lang pt · pt-BR · brazilian · informative_educational · formal",
     "preview": "",
-    "chosen": "by hand: calmer, standard accent"
+    "chosen": "by hand: calmer, standard accent",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
   },
   "ko": {
     "lang": "ko",
@@ -116,7 +120,9 @@
     "name": "Felix - Calm, Clear and Friendly",
     "about": "Felix - Calm, Clear and Friendly · male · middle_aged · lang ru · ru-RU · standard · informative_educational · calm",
     "preview": "",
-    "chosen": "by hand: calmer, standard accent"
+    "chosen": "by hand: calmer, standard accent",
+    "model": "eleven_v4",
+    "made": "2026-12-09"
   },
   "hi": {
     "lang": "hi",
