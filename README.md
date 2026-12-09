@@ -5,7 +5,7 @@
 <p align="center"><b>Learn the Lord's Prayer by heart in fourteen languages, word by word.</b></p>
 
 <p align="center">
-  <a href="https://joistad.github.io/paternoster/"><b>Open the web app</b></a>
+  <a href="https://joistad.github.io/Paternoster/"><b>Open the web app</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/joistad/paternoster/releases/latest/download/Paternoster.apk"><b>Download the Android app (APK)</b></a>
 </p>
@@ -50,7 +50,7 @@ The app includes specific grammar notes relevant for each language, both line-by
 
 ## Install
 
-**Web app:** open [joistad.github.io/paternoster](https://joistad.github.io/paternoster/) on any phone or computer. On a phone you can add it to your home screen from the browser menu.
+**Web app:** open [joistad.github.io/Paternoster](https://joistad.github.io/Paternoster/) on any phone or computer. On a phone you can add it to your home screen from the browser menu.
 
 **Android:** download [Paternoster.apk](https://github.com/joistad/paternoster/releases/latest/download/Paternoster.apk) on your phone and open it. Android will ask you to allow installs from your browser or file manager; allow it once. Every new release installs as an update over the previous one. All builds are listed under [Releases](https://github.com/joistad/paternoster/releases).
 

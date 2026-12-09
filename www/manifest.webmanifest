@@ -1,7 +1,7 @@
 {
   "name": "Paternoster",
   "short_name": "Paternoster",
-  "description": "The Lord's Prayer word by word in Latin, French, Spanish, Mandarin, Cantonese and Japanese.",
+  "description": "The Lord's Prayer word by word in fourteen languages.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
