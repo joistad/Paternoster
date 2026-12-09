@@ -23,8 +23,6 @@ Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Canto
 - **Side by side**: compare any line across your chosen languages.
 - **Watch it prayed**: a recording of the whole prayer in each language, played in the app.
 
-The texts are the ones in common use: the Roman Missal (Latin), the 2017 liturgical text (French), the common liturgical text (Spanish), the 1919 Union Version (Mandarin, and the same text read in Cantonese), the classical Japanese text of 1880, the traditional English text, the 1971 ecumenical German text, the 2020 Italian Missal, the Brazilian liturgical text (Portuguese), the Catholic Korean text, the Russian Synodal Bible, the Hindi Bible and the Van Dyck Arabic Bible.
-
 ## Why the Lord's Prayer?
 
 Cardinal Giuseppe Mezzofanti (1774–1849), a Bologna priest said to have spoken at least thirty languages, often began a new one by asking a native speaker to recite the Lord's Prayer. He already knew exactly what it meant, so he could listen for how the language put it together. Tim Ferriss later picked up the story and built his own version of the trick: a short set of sentences that shows a language's grammar on a single page:
