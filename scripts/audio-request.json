@@ -1,7 +1,7 @@
 {
-  "langs": "zh,ja",
-  "redo": true,
+  "langs": "en,de,it,pt,ko,ru,hi,ar",
+  "redo": false,
   "repick": false,
-  "check": "zh,ja",
-  "note": "Run 5: Jin for Mandarin, Akari for Japanese (chosen by Jon)"
+  "check": "en,de,it,pt,ko,ru,hi,ar",
+  "note": "Run 6: eight new languages"
 }

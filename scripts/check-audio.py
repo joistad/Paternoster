@@ -7,8 +7,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 lines = json.loads((ROOT / 'scripts/audio-lines.json').read_text(encoding='utf-8'))
 manifest = json.loads((ROOT / 'www/audio/manifest.json').read_text(encoding='utf-8'))
 # Whisper's code for what it should hear. Latin is read the Italian church way, so Italian also passes.
-EXPECT = {'la': {'la', 'it', 'sl', 'es', 'pt'}, 'fr': {'fr'}, 'es': {'es'}, 'zh': {'zh'}, 'yue': {'yue', 'zh'}, 'ja': {'ja'}}
-FORCE = {'la': 'la', 'fr': 'fr', 'es': 'es', 'zh': 'zh', 'yue': 'yue', 'ja': 'ja'}
+EXPECT = {'la': {'la', 'it', 'sl', 'es', 'pt'}, 'fr': {'fr'}, 'es': {'es'}, 'zh': {'zh'}, 'yue': {'yue', 'zh'}, 'ja': {'ja'}, 'en': {'en'}, 'de': {'de'}, 'it': {'it'}, 'pt': {'pt'}, 'ko': {'ko'}, 'ru': {'ru'}, 'hi': {'hi'}, 'ar': {'ar'}}
+FORCE = {'la': 'la', 'fr': 'fr', 'es': 'es', 'zh': 'zh', 'yue': 'yue', 'ja': 'ja', 'en': 'en', 'de': 'de', 'it': 'it', 'pt': 'pt', 'ko': 'ko', 'ru': 'ru', 'hi': 'hi', 'ar': 'ar'}
 small = WhisperModel('small', device='cpu', compute_type='int8')
 big = None  # Whisper small has no Cantonese; large-v3 does, so it checks yue
 ONLY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 and sys.argv[1] else None
@@ -37,8 +37,8 @@ for lang, texts in lines.items():
         segs, _ = model.transcribe(path, language=FORCE[lang], beam_size=5)
         heard = ''.join(s.text for s in segs).strip()
         score = difflib.SequenceMatcher(None, norm(t), norm(heard)).ratio()
-        low = 0.35 if lang in ('ja', 'zh', 'yue') else 0.6
-        amen = norm(t) in ('amen', 'amén', '阿们', '阿們', 'アーメン')
+        low = 0.35 if lang in ('ja', 'zh', 'yue', 'ko', 'ar', 'hi') else 0.6
+        amen = norm(t) in ('amen', 'amén', 'amém', '阿们', '阿們', 'アーメン', '아멘', 'аминь', 'आमीन', norm('آمِينَ'))
         bad = not amen and (info.language not in EXPECT[lang] or score < low)
         flags += bad
         out.append(f'| {i}{" ⚠" if bad else ""} | {info.language} ({info.language_probability:.2f}) | {score:.2f} | {heard.replace("|", "/")} |')
