@@ -17,7 +17,7 @@ Paternoster shows the Lord's Prayer in **Latin, French, Spanish, Mandarin, Canto
 - **Tap any word** to hear it, see what it means, its dictionary form (the infinitive, the singular, the plain form) and its grammar.
 - **Hear each line, or the whole prayer**, read by a native voice.
 - **Test yourself**: hide the lines, or show only the first letter of each word, then tap to check and mark the lines you know.
-- **Colour coding** you can switch on and off: noun gender for the European languages, Hindi and Arabic; tones for Mandarin and Cantonese; pitch accent for Japanese.
+- **Color coding** you can switch on and off: noun gender for the European languages, Hindi and Arabic; tones for Mandarin and Cantonese; pitch accent for Japanese.
 - **Readings** on and off: pinyin, Jyutping, furigana, Korean and Hindi romanisation, Russian stress marks and Arabic vowel signs.
 - **Grammar notes** on every line: cases, the subjunctive, particles, classical Japanese and more.
 - **Side by side**: compare any line across your chosen languages.
