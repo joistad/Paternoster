@@ -148,6 +148,8 @@ rt{font-family:var(--f-ui);font-size:.42em;font-weight:500;letter-spacing:.01em;
 .btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--ink);background:var(--ink);color:var(--leaf);border-radius:999px;
   padding:.5rem 1rem;font-size:.88rem;text-decoration:none;min-height:2.5rem}
 .btn.ghost{background:transparent;color:var(--ink)}
+.btn .star-ic{width:1rem;height:1rem;color:var(--gold)}
+.sheet .star-p{margin:0 0 1rem;font-family:var(--f-text);font-size:1.08rem;line-height:1.45;max-width:65ch}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .watch{margin:0 0 1rem;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--leaf-2)}
 .watch-toggle{display:flex;align-items:center;gap:.75rem;width:100%;background:none;border:0;padding:.7rem .85rem;text-align:left;color:var(--ink);min-height:3.2rem}
@@ -300,6 +302,11 @@ html:root.eink{
         <h3>What this prayer teaches</h3>
         <p>Cardinal Giuseppe Mezzofanti, the Bologna priest said to have spoken dozens of languages, is reported to have asked speakers of a new one to recite the Lord’s Prayer. A few lines hold a possessive, a relative clause, wishes, commands, a negation and a comparison. Each language’s grammar points are listed here.</p>
         <button class="btn ghost" id="open-index" type="button">Grammar in this prayer</button>
+      </section>
+      <section id="star-cta" hidden>
+        <h3>Like Paternoster?</h3>
+        <p>If it helps you learn the prayer, a star on GitHub helps other learners find it.</p>
+        <a class="btn ghost" href="https://github.com/joistad/Paternoster" target="_blank" rel="noopener"><svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Star on GitHub</a>
       </section>
     </div>
   </main>
@@ -590,8 +597,10 @@ $('#lines').addEventListener('click', e => {
   else if (act === 'cmp') openCompare(i);
   else if (act === 'reveal') { setOf(revealed, L.id).add(i); renderLine(i); }
   else if (act === 'yes' || act === 'no') {
-    const k = S.known[L.id] || (S.known[L.id] = []); k[i] = act === 'yes';
+    const k = S.known[L.id] || (S.known[L.id] = []); const was = k.filter(Boolean).length; k[i] = act === 'yes';
     setOf(answered, L.id).add(i); save(); renderLine(i);
+    const now = k.filter(Boolean).length;
+    if (now === L.lines.length && was < now) setTimeout(() => askStar(L), 700);
   }
 });
 document.querySelector('.seg').addEventListener('click', e => {
@@ -609,8 +618,20 @@ $('#takes').addEventListener('click', e => {
   S.take = S.take || {}; S.take[S.lang] = +b.dataset.take; save(); renderWatch();
 });
 $('#sheet-x').addEventListener('click', () => sheet.close());
+// "Star on GitHub" asks: web version only, not inside the Android app.
+const STAR_KEY = 'paternoster.starAsked';
+if (!APP) $('#star-cta').hidden = false;
+function askStar(L) {
+  if (APP) return;
+  try { if (localStorage.getItem(STAR_KEY)) return; localStorage.setItem(STAR_KEY, '1'); } catch (e) { return; }
+  openSheet(`<h3>The whole prayer by heart</h3><p class="sub">${esc(L.en)}: all ${L.lines.length} lines</p>
+    <p class="star-p">If Paternoster helped you get there, a star on GitHub helps other learners find it.</p>
+    <div class="row"><a class="btn" href="https://github.com/joistad/Paternoster" target="_blank" rel="noopener" data-close-sheet="1">Star on GitHub</a>
+    <button type="button" class="btn ghost" data-close-sheet="1">Maybe later</button></div>`);
+}
 sheet.addEventListener('click', e => {
   if (e.target === sheet) { sheet.close(); return; }
+  if (e.target.closest('[data-close-sheet]')) { sheet.close(); return; }
   const s = e.target.closest('[data-say]');
   if (s) { say(s.dataset.say, lang(), s.dataset.rate ? +s.dataset.rate : S.rate); return; }
   const sl = e.target.closest('[data-say-line]');
